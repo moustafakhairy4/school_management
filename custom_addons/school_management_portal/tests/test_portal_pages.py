@@ -31,7 +31,8 @@ class TestSchoolPortalPages(HttpCase, SchoolManagementCase):
                 'partner_id': cls.parent_partner.id,
                 'groups_id': [(6, 0, [env.ref('base.group_portal').id])],
             })
-        cls.portal_user.write({'active': True, 'password': 'carol.portal@example.com'})
+        cls.portal_password = 'portal-test-password'
+        cls.portal_user.write({'active': True, 'password': cls.portal_password})
         cls.portal_login = cls.portal_user.login
 
         # Exam with a result -> /exams shows the teacher
@@ -125,7 +126,7 @@ class TestSchoolPortalPages(HttpCase, SchoolManagementCase):
         return response.text
 
     def test_all_student_pages_open_for_parent(self):
-        self.authenticate(self.portal_login, self.portal_login)
+        self.authenticate(self.portal_login, self.portal_password)
         sid = self.student.id
         self._get('/my/students')
         self._get('/my/students/%s' % sid)
@@ -149,6 +150,6 @@ class TestSchoolPortalPages(HttpCase, SchoolManagementCase):
             'grade_level_id': self.grade.id,
             'class_id': self.school_class.id,
         })
-        self.authenticate(self.portal_login, self.portal_login)
+        self.authenticate(self.portal_login, self.portal_password)
         response = self.url_open('/my/students/%s/exams' % other.id, allow_redirects=False)
         self.assertIn(response.status_code, (302, 303))
