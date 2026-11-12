@@ -1,0 +1,4 @@
+# Python packages needed by the custom modules (on top of Odoo 17's own).
+# school_management_admission_ai: PDF text + OCR
+pypdf
+pytesseract

@@ -1,0 +1,101 @@
+# Odoo 17 + School Management. Usage:
+#   cp .env.example .env    # then edit it
+#   docker compose up -d --build
+# First start creates the database and installs the school modules.
+
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${DB_USER:-odoo}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-odoo}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-odoo} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  odoo:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${ODOO_PORT:-8069}:8069"
+    environment:
+      # Config written by docker/entrypoint.sh; also lets
+      # `docker compose exec odoo odoo shell -d school` find it.
+      ODOO_RC: /var/lib/odoo/odoo.conf
+      DB_HOST: db
+      DB_USER: ${DB_USER:-odoo}
+      DB_PASSWORD: ${DB_PASSWORD:-odoo}
+      DB_NAME: ${DB_NAME:-school}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+      LOAD_DEMO: ${LOAD_DEMO:-false}
+      SCHOOL_MODULES: ${SCHOOL_MODULES:-all}
+      UPDATE_ON_START: ${UPDATE_ON_START:-false}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      # The ollama program itself is not inside the container; the module
+      # talks to Ollama over HTTP (OLLAMA_URL), so skip its install check.
+      SCHOOL_ADMISSION_AI_SKIP_PRECHECK: "1"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - odoo-data:/var/lib/odoo
+      # Odoo Enterprise addons (needed for the admission modules). Empty
+      # folder by default = enterprise-dependent modules are skipped.
+      - ${ENTERPRISE_ADDONS_PATH:-./docker/no-enterprise}:/mnt/enterprise-addons:ro
+      # Development: uncomment to use your local code without rebuilding.
+      # - ./custom_addons:/mnt/extra-addons/custom_addons
+
+  # ---------------------------------------------------------------------------
+  # Test run (only with the "test" profile):
+  #   docker compose --profile test run --rm test
+  # Uses its own PostgreSQL kept in memory, so every run starts from an empty
+  # database and leaves nothing behind. Exit code 0 = all tests passed.
+  # ---------------------------------------------------------------------------
+  test-db:
+    image: postgres:15
+    profiles: ["test"]
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  test:
+    build: .
+    profiles: ["test"]
+    depends_on:
+      test-db:
+        condition: service_healthy
+    environment:
+      ODOO_RC: /var/lib/odoo/odoo.conf
+      RUN_TESTS: "true"
+      DB_HOST: test-db
+      DB_USER: odoo
+      DB_PASSWORD: odoo
+      DB_NAME: school_test
+      # Odoo's tests normally run with demo data loaded.
+      LOAD_DEMO: "true"
+      SCHOOL_MODULES: ${TEST_MODULES:-all}
+      OLLAMA_URL: ""
+    volumes:
+      - ${ENTERPRISE_ADDONS_PATH:-./docker/no-enterprise}:/mnt/enterprise-addons:ro
+      # Test the code on disk, without rebuilding the image.
+      - ./custom_addons:/mnt/extra-addons/custom_addons:ro
+
+volumes:
+  db-data:
+  odoo-data:
