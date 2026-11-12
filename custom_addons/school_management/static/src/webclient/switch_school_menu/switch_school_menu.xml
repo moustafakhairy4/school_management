@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="school_management.SwitchSchoolMenu">
+    <Dropdown class="'o_switch_school_menu d-none d-md-block'" position="'bottom-end'">
+        <t t-set-slot="toggler">
+            <i class="fa fa-graduation-cap d-lg-none"/>
+            <span class="oe_topbar_name d-none d-lg-block" t-esc="currentSchoolName"/>
+        </t>
+        <t t-foreach="schools" t-as="school" t-key="school.id">
+            <SwitchSchoolItem school="school"/>
+        </t>
+    </Dropdown>
+</t>
+
+<t t-name="school_management.SwitchSchoolItem">
+    <DropdownItem class="'p-0'">
+        <div class="d-flex" data-menu="school" t-att-data-school-id="props.school.id">
+            <div
+                role="menuitemcheckbox"
+                t-att-aria-checked="isSchoolSelected ? 'true' : 'false'"
+                t-att-aria-label="props.school.name"
+                t-att-title="(isSchoolSelected ? 'Hide ' : 'Show ') + props.school.name + ' content.'"
+                tabindex="0"
+                class="border-end toggle_school"
+                t-att-class="{ 'border-primary': isCurrent }"
+                t-on-click.stop="() => this.toggleSchool()">
+                <span class="btn btn-link border-0 p-2 text-primary">
+                    <i class="fa fa-fw py-2"
+                       t-att-class="isSchoolSelected ? 'fa-check-square text-primary' : 'fa-square-o'"/>
+                </span>
+            </div>
+            <div
+                role="button"
+                t-att-aria-pressed="isCurrent ? 'true' : 'false'"
+                t-att-aria-label="'Switch to ' + props.school.name"
+                t-att-title="'Switch to ' + props.school.name"
+                tabindex="0"
+                class="d-flex flex-grow-1 align-items-center py-0 log_into ps-2"
+                t-att-class="isCurrent ? 'alert-primary' : 'btn fw-normal border-0 btn-link text-primary'"
+                t-on-click="() => this.logIntoSchool()">
+                <span class="school_label pe-3"
+                      t-att-class="isCurrent ? 'text-900 fw-bold' : ''"
+                      t-esc="props.school.name"/>
+            </div>
+        </div>
+    </DropdownItem>
+</t>
+
+</templates>

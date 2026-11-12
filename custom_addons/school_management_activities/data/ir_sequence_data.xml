@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_school_activity_registration" model="ir.sequence">
+        <field name="name">School Activity Registration</field>
+        <field name="code">school.activity.registration</field>
+        <field name="prefix">ACT/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

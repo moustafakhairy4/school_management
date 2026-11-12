@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================== Clinic (home app) ===================== -->
+    <menuitem id="menu_school_clinic"
+              name="Clinic"
+              web_icon="school_management_clinic,static/description/icon.png"
+              sequence="5"
+              groups="school_management_clinic.group_school_doctor,school_management.group_school_manager"/>
+
+    <menuitem id="menu_school_clinic_operations"
+              name="Clinic"
+              parent="menu_school_clinic"
+              sequence="10"/>
+
+    <menuitem id="menu_school_doctor_visit"
+              name="Doctor Visits"
+              parent="menu_school_clinic_operations"
+              action="action_school_doctor_visit"
+              sequence="10"/>
+
+    <menuitem id="menu_school_doctor"
+              name="Doctors"
+              parent="menu_school_clinic_operations"
+              action="action_school_doctor"
+              sequence="20"/>
+
+    <menuitem id="menu_school_clinic_people"
+              name="People"
+              parent="menu_school_clinic"
+              sequence="20"/>
+
+    <menuitem id="menu_school_clinic_students"
+              name="Students"
+              parent="menu_school_clinic_people"
+              action="school_management.action_school_student"
+              sequence="10"/>
+
+    <menuitem id="menu_school_clinic_parents"
+              name="Responsibles"
+              parent="menu_school_clinic_people"
+              action="school_management.action_school_parent_relation"
+              sequence="20"/>
+
+    <menuitem id="menu_school_clinic_configuration"
+              name="Configuration"
+              parent="menu_school_clinic"
+              sequence="90"/>
+
+    <menuitem id="menu_school_clinic_config_school"
+              name="Schools"
+              parent="menu_school_clinic_configuration"
+              action="school_management.action_school_school"
+              sequence="10"/>
+</odoo>

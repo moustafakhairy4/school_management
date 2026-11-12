@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_assessment_type_tree" model="ir.ui.view">
+        <field name="name">school.assessment.type.tree</field>
+        <field name="model">school.assessment.type</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="weight"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_school_assessment_type" model="ir.actions.act_window">
+        <field name="name">Assessment Types</field>
+        <field name="res_model">school.assessment.type</field>
+        <field name="view_mode">tree</field>
+    </record>
+</odoo>

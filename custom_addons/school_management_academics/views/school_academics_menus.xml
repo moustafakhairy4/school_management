@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_school_academics"
+              name="Academics"
+              parent="school_management.menu_school_root"
+              sequence="15"/>
+
+    <menuitem id="menu_school_report_card"
+              name="Report Cards"
+              parent="menu_school_academics"
+              action="action_school_report_card"
+              sequence="10"/>
+    <menuitem id="menu_school_report_card_generate"
+              name="Generate Report Cards"
+              parent="menu_school_academics"
+              action="action_school_report_card_generate"
+              groups="school_management.group_school_teacher"
+              sequence="15"/>
+    <menuitem id="menu_school_homework"
+              name="Homework"
+              parent="menu_school_academics"
+              action="action_school_homework"
+              sequence="20"/>
+    <menuitem id="menu_school_behavior_note"
+              name="Behavior Notes"
+              parent="menu_school_academics"
+              action="action_school_behavior_note"
+              sequence="30"/>
+    <menuitem id="menu_school_enrollment"
+              name="Enrollment History"
+              parent="menu_school_academics"
+              action="action_school_enrollment"
+              sequence="40"/>
+    <menuitem id="menu_school_promotion_wizard"
+              name="Year-end Promotion"
+              parent="menu_school_academics"
+              action="action_school_promotion_wizard"
+              groups="school_management.group_school_manager"
+              sequence="50"/>
+    <menuitem id="menu_school_subject_performance"
+              name="Subject Performance"
+              parent="menu_school_academics"
+              action="action_school_report_card_line"
+              sequence="60"/>
+
+    <menuitem id="menu_school_academic_term"
+              name="Academic Terms"
+              parent="school_management.menu_school_configuration"
+              action="action_school_academic_term"
+              sequence="25"/>
+    <menuitem id="menu_school_grade_scale"
+              name="Grade Scales"
+              parent="school_management.menu_school_configuration"
+              action="action_school_grade_scale"
+              sequence="60"/>
+    <menuitem id="menu_school_assessment_type"
+              name="Assessment Types"
+              parent="school_management.menu_school_configuration"
+              action="action_school_assessment_type"
+              sequence="65"/>
+    <menuitem id="menu_school_behavior_category"
+              name="Behavior Categories"
+              parent="school_management.menu_school_configuration"
+              action="action_school_behavior_category"
+              sequence="70"/>
+</odoo>

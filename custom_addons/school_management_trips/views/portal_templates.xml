@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_menu_trips" name="Portal breadcrumbs: trips" inherit_id="portal.portal_breadcrumbs" priority="35">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name in ('school_trips', 'school_trip')"
+                t-attf-class="breadcrumb-item #{'active' if page_name == 'school_trips' else ''}">
+                <a t-if="page_name != 'school_trips'" href="/my/trips">School Trips</a>
+                <t t-else="">School Trips</t>
+            </li>
+            <li t-if="page_name == 'school_trip'" class="breadcrumb-item active">
+                <t t-out="trip.name"/>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_home_trips" name="Show School Trips" customize_show="True" inherit_id="portal.portal_my_home" priority="35">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_client_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_client_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">School Trips</t>
+                <t t-set="url" t-value="'/my/trips'"/>
+                <t t-set="text">View trips and approve registration for your children</t>
+                <t t-set="placeholder_count" t-value="'school_trip_count'"/>
+                <t t-set="show_count" t-value="True"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="portal_my_trips" name="My School Trips">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3>School Trips</h3>
+                <div t-if="not trips" class="alert alert-info">
+                    No published trips for your children's classes.
+                </div>
+                <t t-if="trips" t-call="portal.portal_table">
+                    <thead>
+                        <tr>
+                            <th>Trip</th>
+                            <th>Date</th>
+                            <th>Destination</th>
+                            <th>Fee</th>
+                            <th>Classes</th>
+                        </tr>
+                    </thead>
+                    <t t-foreach="trips" t-as="trip">
+                        <tr>
+                            <td>
+                                <a t-attf-href="/my/trips/{{ trip.id }}"><t t-out="trip.name"/></a>
+                            </td>
+                            <td><t t-out="trip.date_start"/></td>
+                            <td><t t-out="trip.destination or '-'"/></td>
+                            <td>
+                                <t t-if="trip.is_free">Free</t>
+                                <t t-else=""><t t-out="trip.fee_amount"/> <t t-out="trip.currency_id.name"/></t>
+                            </td>
+                            <td><t t-out="', '.join(trip.class_ids.mapped('name'))"/></td>
+                        </tr>
+                    </t>
+                </t>
+                <div t-if="pager" class="o_portal_pager text-center">
+                    <t t-call="portal.pager"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_trip" name="School Trip Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3><t t-out="trip.name"/></h3>
+                <div t-if="error" class="alert alert-danger" t-out="error"/>
+                <div t-if="success" class="alert alert-success" t-out="success"/>
+                <p>
+                    <strong>Date:</strong> <t t-out="trip.date_start"/>
+                    <t t-if="trip.date_end"> — <t t-out="trip.date_end"/></t><br/>
+                    <strong>Destination:</strong> <t t-out="trip.destination or '-'"/><br/>
+                    <strong>Classes:</strong> <t t-out="', '.join(trip.class_ids.mapped('name'))"/><br/>
+                    <strong>Fee:</strong>
+                    <t t-if="trip.is_free">Free</t>
+                    <t t-else=""><t t-out="trip.fee_amount"/> <t t-out="trip.currency_id.name"/> (order created on approval)</t>
+                    <br/>
+                    <t t-if="trip.registration_deadline">
+                        <strong>Deadline:</strong> <t t-out="trip.registration_deadline"/><br/>
+                    </t>
+                </p>
+                <div t-if="trip.description" class="mb-3">
+                    <h5>About this trip</h5>
+                    <div t-out="trip.description"/>
+                </div>
+                <div t-if="trip.consent_text" class="mb-3">
+                    <h5>Consent / Terms</h5>
+                    <div t-out="trip.consent_text"/>
+                </div>
+
+                <div t-if="not children" class="alert alert-warning">
+                    None of your children are in the classes for this trip.
+                </div>
+
+                <form t-if="children and registration_open" t-attf-action="/my/trips/{{ trip.id }}" method="post">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <h5>Select child(ren) to register</h5>
+                    <p class="text-muted">
+                        If you have more than one student in the same grade/class, select each child who should join.
+                    </p>
+                    <t t-foreach="children" t-as="child">
+                        <t t-set="existing" t-value="existing_by_student.get(child.id)"/>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" name="student_ids"
+                                   t-att-value="child.id"
+                                   t-att-id="'student_%s' % child.id"
+                                   t-att-disabled="existing and existing.state == 'approved' and 'disabled' or None"
+                                   t-att-checked="existing and existing.state == 'approved' and 'checked' or None"/>
+                            <label class="form-check-label" t-att-for="'student_%s' % child.id">
+                                <t t-out="child.name"/>
+                                (<t t-out="child.student_code"/> — <t t-out="child.class_id.name"/>)
+                                <t t-if="existing and existing.state == 'approved'">
+                                    <span class="badge text-bg-success">Already approved</span>
+                                </t>
+                            </label>
+                        </div>
+                    </t>
+                    <div class="form-check mb-3 mt-3">
+                        <input class="form-check-input" type="checkbox" name="consent_accepted"
+                               id="consent_accepted" value="1" required="required"/>
+                        <label class="form-check-label" for="consent_accepted">
+                            I have read and accept the trip consent / terms, and I approve participation for the selected child(ren).
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Approve &amp; Sign</button>
+                </form>
+
+                <div t-if="children and not registration_open" class="alert alert-warning">
+                    Registration is closed for this trip.
+                </div>
+
+                <div class="mt-3">
+                    <a href="/my/trips" class="btn btn-link">Back to trips</a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

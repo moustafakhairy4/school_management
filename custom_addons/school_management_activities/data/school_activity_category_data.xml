@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="activity_category_football" model="school.activity.category">
+        <field name="name">Football</field>
+        <field name="kind">sport</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="activity_category_basketball" model="school.activity.category">
+        <field name="name">Basketball</field>
+        <field name="kind">sport</field>
+        <field name="sequence">11</field>
+    </record>
+    <record id="activity_category_swimming" model="school.activity.category">
+        <field name="name">Swimming</field>
+        <field name="kind">sport</field>
+        <field name="sequence">12</field>
+    </record>
+    <record id="activity_category_athletics" model="school.activity.category">
+        <field name="name">Athletics</field>
+        <field name="kind">sport</field>
+        <field name="sequence">13</field>
+    </record>
+    <record id="activity_category_robotics" model="school.activity.category">
+        <field name="name">Robotics &amp; Coding</field>
+        <field name="kind">academic</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="activity_category_chess" model="school.activity.category">
+        <field name="name">Chess</field>
+        <field name="kind">club</field>
+        <field name="sequence">21</field>
+    </record>
+    <record id="activity_category_music" model="school.activity.category">
+        <field name="name">Music &amp; Choir</field>
+        <field name="kind">arts</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="activity_category_art" model="school.activity.category">
+        <field name="name">Art &amp; Drama</field>
+        <field name="kind">arts</field>
+        <field name="sequence">31</field>
+    </record>
+    <record id="activity_category_after_care" model="school.activity.category">
+        <field name="name">After-school Care</field>
+        <field name="kind">after_school</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="activity_category_summer_camp" model="school.activity.category">
+        <field name="name">Summer Camp</field>
+        <field name="kind">camp</field>
+        <field name="sequence">50</field>
+    </record>
+</odoo>

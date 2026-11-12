@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="email_template_exam_result" model="mail.template">
+        <field name="name">School: Exam Result Notification</field>
+        <field name="model_id" ref="model_school_exam_result"/>
+        <field name="subject">Exam result for {{ object.student_id.name }} - {{ object.subject_id.name }}</field>
+        <field name="email_from">{{ (object.school_id.email or object.env.company.email or user.email_formatted) }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+            <div style="margin:0px;padding:0px;">
+                <p>Hello,</p>
+                <p>
+                    Exam results are available for
+                    <strong><t t-out="object.student_id.name"/></strong>.
+                </p>
+                <ul>
+                    <li>Exam: <t t-out="object.exam_id.name"/></li>
+                    <li>Subject: <t t-out="object.subject_id.name"/></li>
+                    <li>Class: <t t-out="object.class_id.name"/></li>
+                    <li>Score: <t t-out="object.score"/> / <t t-out="object.max_score"/></li>
+                    <li>Date: <t t-out="object.exam_id.exam_date"/></li>
+                </ul>
+                <p t-if="object.notes">Notes: <t t-out="object.notes"/></p>
+                <p>Best regards,<br/><t t-out="object.school_id.name"/></p>
+            </div>
+        </field>
+    </record>
+</odoo>

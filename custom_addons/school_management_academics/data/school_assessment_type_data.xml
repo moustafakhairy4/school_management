@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="assessment_type_quiz" model="school.assessment.type">
+        <field name="name">Quiz</field>
+        <field name="code">QUIZ</field>
+        <field name="sequence">10</field>
+        <field name="weight">10</field>
+    </record>
+    <record id="assessment_type_homework" model="school.assessment.type">
+        <field name="name">Homework / Classwork</field>
+        <field name="code">HW</field>
+        <field name="sequence">20</field>
+        <field name="weight">10</field>
+    </record>
+    <record id="assessment_type_project" model="school.assessment.type">
+        <field name="name">Project</field>
+        <field name="code">PRJ</field>
+        <field name="sequence">30</field>
+        <field name="weight">20</field>
+    </record>
+    <record id="assessment_type_midterm" model="school.assessment.type">
+        <field name="name">Midterm Exam</field>
+        <field name="code">MID</field>
+        <field name="sequence">40</field>
+        <field name="weight">25</field>
+    </record>
+    <record id="assessment_type_final" model="school.assessment.type">
+        <field name="name">Final Exam</field>
+        <field name="code">FIN</field>
+        <field name="sequence">50</field>
+        <field name="weight">35</field>
+    </record>
+</odoo>

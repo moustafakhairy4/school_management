@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="school_management.group_school_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_school_doctor'))]"/>
+    </record>
+
+    <record id="school_doctor_company_rule" model="ir.rule">
+        <field name="name">Clinic Doctor: multi-company</field>
+        <field name="model_id" ref="model_school_doctor"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_doctor_visit_company_rule" model="ir.rule">
+        <field name="name">Clinic Visit: multi-company</field>
+        <field name="model_id" ref="model_school_doctor_visit"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_doctor_visit_line_company_rule" model="ir.rule">
+        <field name="name">Clinic Visit Line: multi-company</field>
+        <field name="model_id" ref="model_school_doctor_visit_line"/>
+        <field name="domain_force">['|', ('visit_id.company_id', '=', False), ('visit_id.company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_medical_condition_company_rule" model="ir.rule">
+        <field name="name">Medical Condition: multi-company</field>
+        <field name="model_id" ref="model_school_medical_condition"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_vaccination_company_rule" model="ir.rule">
+        <field name="name">Vaccination: multi-company</field>
+        <field name="model_id" ref="model_school_vaccination"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+</odoo>

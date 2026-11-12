@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_config_settings_school_admission_ai" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.school.admission.ai</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="school_management.res_config_settings_view_form_school"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='school_management']" position="inside">
+                <block title="Admission AI" name="school_admission_ai_settings">
+                    <setting string="Ollama URL"
+                             help="Local Ollama HTTP endpoint (no cloud subscription).">
+                        <field name="school_admission_ai_ollama_url"/>
+                    </setting>
+                    <setting string="Ollama model"
+                             help="Text model for PDF/text docs, e.g. llama3.2 or mistral.">
+                        <field name="school_admission_ai_ollama_model"/>
+                    </setting>
+                    <setting string="Ollama vision model"
+                             help="Vision model for screenshots/images. Run: ollama pull minicpm-v">
+                        <field name="school_admission_ai_ollama_vision_model"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

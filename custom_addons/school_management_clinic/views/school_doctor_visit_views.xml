@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_doctor_visit_tree" model="ir.ui.view">
+        <field name="name">school.doctor.visit.tree</field>
+        <field name="model">school.doctor.visit</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="visit_date"/>
+                <field name="student_id"/>
+                <field name="doctor_id"/>
+                <field name="school_id"/>
+                <field name="reason"/>
+                <field name="product_line_count"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_doctor_visit_form" model="ir.ui.view">
+        <field name="name">school.doctor.visit.form</field>
+        <field name="model">school.doctor.visit</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_done" type="object" string="Complete &amp; Consume Products"
+                            invisible="state not in ('draft', 'confirmed')" class="btn-primary"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('done', 'cancelled')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_scraps" type="object"
+                                class="oe_stat_button" icon="fa-truck"
+                                invisible="scrap_count == 0">
+                            <field name="scrap_count" widget="statinfo" string="Consumptions"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not medical_alert">
+                        <strong>Medical alert:</strong> <field name="medical_alert" class="d-inline"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="school_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="doctor_id"/>
+                            <field name="student_id"/>
+                            <field name="class_id"/>
+                        </group>
+                        <group>
+                            <field name="visit_date"/>
+                            <field name="reason"/>
+                            <field name="temperature"/>
+                            <field name="outcome"/>
+                            <field name="notify_parents"/>
+                            <field name="parent_notified" invisible="not parent_notified"/>
+                            <field name="location_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="diagnosis"/>
+                        <field name="treatment_notes"/>
+                    </group>
+                    <notebook>
+                        <page string="Consumed Products" name="products">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="product_id"
+                                             domain="[('is_school_medical_supply', '=', True)]"/>
+                                    <field name="product_type" optional="hide"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id" groups="uom.group_uom"/>
+                                    <field name="lot_id" optional="hide"/>
+                                    <field name="consumed" readonly="1"/>
+                                    <field name="scrap_id" optional="hide" readonly="1"/>
+                                    <field name="note"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_doctor_visit" model="ir.actions.act_window">
+        <field name="name">Doctor Visits</field>
+        <field name="res_model">school.doctor.visit</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

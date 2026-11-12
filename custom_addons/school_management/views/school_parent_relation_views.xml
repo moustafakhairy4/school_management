@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_parent_relation_tree" model="ir.ui.view">
+        <field name="name">school.parent.relation.tree</field>
+        <field name="model">school.parent.relation</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="student_id"/>
+                <field name="parent_id"/>
+                <field name="relation_type"/>
+                <field name="email"/>
+                <field name="is_fee_payer"/>
+                <field name="is_pickup_authorized"/>
+                <field name="school_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_parent_relation_form" model="ir.ui.view">
+        <field name="name">school.parent.relation.form</field>
+        <field name="model">school.parent.relation</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="student_id"/>
+                        <field name="parent_id"/>
+                        <field name="relation_type"/>
+                        <field name="email"/>
+                        <field name="phone"/>
+                        <field name="is_fee_payer"/>
+                        <field name="is_pickup_authorized"/>
+                        <field name="is_emergency_contact"/>
+                        <field name="lives_with_student"/>
+                        <field name="custody_notes"/>
+                        <field name="school_id"/>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_parent_relation_search" model="ir.ui.view">
+        <field name="name">school.parent.relation.search</field>
+        <field name="model">school.parent.relation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="parent_id" string="Responsible"
+                       filter_domain="['|', '|', '|', ('parent_id', 'ilike', self), ('parent_id.email', 'ilike', self), ('parent_id.phone', 'ilike', self), ('parent_id.mobile', 'ilike', self)]"/>
+                <field name="student_id" string="Student"
+                       filter_domain="['|', ('student_id', 'ilike', self), ('student_id.student_code', 'ilike', self)]"/>
+                <field name="email"/>
+                <field name="school_id"/>
+                <field name="relation_type"/>
+                <filter name="filter_fee_payer" string="Fee Payers" domain="[('is_fee_payer', '=', True)]"/>
+                <filter name="filter_pickup" string="Authorized Pickup" domain="[('is_pickup_authorized', '=', True)]"/>
+                <filter name="filter_emergency" string="Emergency Contacts" domain="[('is_emergency_contact', '=', True)]"/>
+                <separator/>
+                <filter name="filter_enrolled" string="Enrolled Students" domain="[('student_id.state', '=', 'enrolled')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_parent" string="Responsible" context="{'group_by': 'parent_id'}"/>
+                    <filter name="group_student" string="Student" context="{'group_by': 'student_id'}"/>
+                    <filter name="group_relation" string="Relation" context="{'group_by': 'relation_type'}"/>
+                    <filter name="group_school" string="School" context="{'group_by': 'school_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_parent_relation" model="ir.actions.act_window">
+        <field name="name">Responsibles</field>
+        <field name="res_model">school.parent.relation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_school_parent_relation_search"/>
+    </record>
+</odoo>

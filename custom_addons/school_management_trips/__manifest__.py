@@ -1,0 +1,36 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'School Trips',
+    'version': '17.0.1.2.0',
+    'summary': 'Class trips, parent portal signup, paid trip orders and bulk parent events',
+    'category': 'Education',
+    'author': 'Paessler GmbH',
+    'license': 'LGPL-3',
+    'depends': [
+        'school_management',
+        'sale_management',
+        'portal',
+        'website',
+        'mail',
+    ],
+    'data': [
+        'security/school_trips_security.xml',
+        'security/ir.model.access.csv',
+        'data/ir_sequence_data.xml',
+        'data/product_data.xml',
+        'data/mail_template_data.xml',
+        'data/mail_template_payment.xml',
+        'views/product_template_views.xml',
+        'views/school_trip_views.xml',
+        'views/school_trip_registration_views.xml',
+        'wizard/school_parent_event_wizard_views.xml',
+        'views/school_trips_menus.xml',
+        'views/portal_templates.xml',
+    ],
+    'demo': [
+        'demo/demo.xml',
+    ],
+    'post_init_hook': 'post_init_hook',
+    'installable': True,
+    'application': False,
+}

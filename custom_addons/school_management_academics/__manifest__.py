@@ -1,0 +1,42 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'School Management Academics',
+    'version': '17.0.1.0.0',
+    'summary': 'Terms, grade scales, weighted gradebook, report cards, promotion, '
+               'enrollment history, homework, behavior and absence alerts',
+    'category': 'Education',
+    'author': 'Paessler GmbH',
+    'license': 'LGPL-3',
+    'depends': [
+        'school_management',
+        'sale_management',
+        'mail',
+    ],
+    'data': [
+        'security/ir.model.access.csv',
+        'security/school_academics_security.xml',
+        'report/school_report_card_report.xml',
+        'data/school_grade_scale_data.xml',
+        'data/school_assessment_type_data.xml',
+        'data/mail_template_data.xml',
+        'data/ir_cron_data.xml',
+        'wizard/school_promotion_wizard_views.xml',
+        'wizard/school_report_card_generate_views.xml',
+        'views/school_grade_scale_views.xml',
+        'views/school_assessment_type_views.xml',
+        'views/school_academic_term_views.xml',
+        'views/school_exam_views.xml',
+        'views/school_report_card_views.xml',
+        'views/school_enrollment_views.xml',
+        'views/school_homework_views.xml',
+        'views/school_behavior_views.xml',
+        'views/school_student_views.xml',
+        'views/school_academics_menus.xml',
+    ],
+    'demo': [
+        'demo/school_academic_term_demo.xml',
+    ],
+    'post_init_hook': 'post_init_hook',
+    'installable': True,
+    'application': False,
+}

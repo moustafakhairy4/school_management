@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_school_doctor" model="res.groups">
+        <field name="name">Clinic</field>
+        <field name="category_id" ref="school_management.module_category_school"/>
+        <field name="implied_ids" eval="[(4, ref('school_management.group_school_user'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_bus_status" model="mail.template">
+        <field name="name">School: Bus Status Update</field>
+        <field name="model_id" ref="model_school_bus_trip_line"/>
+        <field name="subject">Bus update for {{ object.student_id.name }}: {{ dict(object._fields['status'].selection).get(object.status) }}</field>
+        <field name="email_from">{{ (object.school_id.email or object.env.company.email or user.email_formatted) }}</field>
+        <field name="partner_to">{{ ','.join(str(p.id) for p in object.student_id.get_parents_with_email()) }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+            <div style="margin:0px;padding:0px;">
+                <p>Dear parent,</p>
+                <p t-if="object.status == 'boarded'">
+                    <strong><t t-out="object.student_id.name"/></strong> boarded bus
+                    <t t-out="object.route_id.name"/>
+                    <t t-if="object.stop_id">at <t t-out="object.stop_id.name"/></t>
+                    (<t t-out="'morning' if object.direction == 'morning' else 'afternoon'"/> run).
+                </p>
+                <p t-elif="object.status == 'dropped'">
+                    <strong><t t-out="object.student_id.name"/></strong> was dropped off
+                    <t t-if="object.direction == 'morning'">at school</t>
+                    <t t-elif="object.stop_id">at <t t-out="object.stop_id.name"/></t>
+                    <t t-if="object.handed_to_id"> and handed to <t t-out="object.handed_to_id.name"/></t>.
+                </p>
+                <p t-else="">
+                    <strong><t t-out="object.student_id.name"/></strong> did not board bus
+                    <t t-out="object.route_id.name"/> today
+                    (<t t-out="'morning' if object.direction == 'morning' else 'afternoon'"/> run).
+                    Please contact the school if this is unexpected.
+                </p>
+                <p>Best regards,<br/><t t-out="object.school_id.name"/></p>
+            </div>
+        </field>
+    </record>
+</odoo>

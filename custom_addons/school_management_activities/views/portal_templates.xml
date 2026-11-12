@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_breadcrumbs_activities" name="Portal breadcrumbs: activities" inherit_id="portal.portal_breadcrumbs" priority="36">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name in ('school_activities', 'school_activity')"
+                t-attf-class="breadcrumb-item #{'active' if page_name == 'school_activities' else ''}">
+                <a t-if="page_name != 'school_activities'" href="/my/activities">Activities &amp; Sports</a>
+                <t t-else="">Activities &amp; Sports</t>
+            </li>
+            <li t-if="page_name == 'school_activity'" class="breadcrumb-item active">
+                <t t-out="activity.name"/>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_home_activities" name="Show School Activities" customize_show="True" inherit_id="portal.portal_my_home" priority="36">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_client_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_client_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Activities &amp; Sports</t>
+                <t t-set="url" t-value="'/my/activities'"/>
+                <t t-set="text">Register your children for teams, clubs and after-school programs</t>
+                <t t-set="placeholder_count" t-value="'school_activity_count'"/>
+                <t t-set="show_count" t-value="True"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="portal_my_activities" name="My School Activities">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3>Activities &amp; Sports</h3>
+                <div t-if="registrations" class="mb-4">
+                    <h5>Your children's registrations</h5>
+                    <t t-call="portal.portal_table">
+                        <thead>
+                            <tr><th>Child</th><th>Activity</th><th>Status</th><th>Fee</th></tr>
+                        </thead>
+                        <tr t-foreach="registrations" t-as="reg">
+                            <td t-out="reg.student_id.name"/>
+                            <td><a t-attf-href="/my/activities/{{ reg.activity_id.id }}" t-out="reg.activity_id.name"/></td>
+                            <td>
+                                <span t-if="reg.state == 'confirmed'" class="badge text-bg-success">Confirmed</span>
+                                <span t-elif="reg.state == 'waitlisted'" class="badge text-bg-warning">Waitlist</span>
+                                <span t-else="" class="badge text-bg-secondary">Pending</span>
+                            </td>
+                            <td>
+                                <a t-if="reg.sale_order_id" t-att-href="reg.sale_order_id.get_portal_url()">View / pay</a>
+                                <t t-elif="reg.is_free">Free</t>
+                            </td>
+                        </tr>
+                    </t>
+                </div>
+                <h5>Available activities</h5>
+                <div t-if="not activities" class="alert alert-info">No activities are open for registration right now.</div>
+                <t t-if="activities" t-call="portal.portal_table">
+                    <thead>
+                        <tr><th>Activity</th><th>Category</th><th>Season</th><th>Seats</th><th>Fee</th></tr>
+                    </thead>
+                    <tr t-foreach="activities" t-as="activity">
+                        <td><a t-attf-href="/my/activities/{{ activity.id }}" t-out="activity.name"/></td>
+                        <td t-out="activity.category_id.name"/>
+                        <td><t t-out="activity.date_start"/> - <t t-out="activity.date_end"/></td>
+                        <td>
+                            <t t-if="not activity.capacity">Unlimited</t>
+                            <t t-elif="activity.seats_available"><t t-out="activity.seats_available"/> left</t>
+                            <t t-else="">Full (waitlist)</t>
+                        </td>
+                        <td>
+                            <t t-if="activity.is_free">Free</t>
+                            <t t-else=""><t t-out="activity.fee_amount"/> <t t-out="activity.currency_id.name"/></t>
+                        </td>
+                    </tr>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_activity" name="School Activity Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3 t-out="activity.name"/>
+                <div t-if="error" class="alert alert-danger" t-out="error"/>
+                <div t-if="success" class="alert alert-success" t-out="success"/>
+                <p>
+                    <strong>Category:</strong> <t t-out="activity.category_id.name"/><br/>
+                    <strong>Season:</strong> <t t-out="activity.date_start"/> - <t t-out="activity.date_end"/><br/>
+                    <t t-if="activity.location"><strong>Venue:</strong> <t t-out="activity.location"/><br/></t>
+                    <t t-if="activity.coach_ids"><strong>Coaches:</strong> <t t-out="', '.join(activity.coach_ids.mapped('name'))"/><br/></t>
+                    <strong>Fee:</strong>
+                    <t t-if="activity.is_free">Free</t>
+                    <t t-else=""><t t-out="activity.fee_amount"/> <t t-out="activity.currency_id.name"/></t><br/>
+                    <t t-if="activity.registration_deadline"><strong>Register before:</strong> <t t-out="activity.registration_deadline"/></t>
+                </p>
+                <ul t-if="activity.schedule_ids">
+                    <li t-foreach="activity.schedule_ids" t-as="slot">
+                        <t t-out="dict(slot._fields['weekday'].selection).get(slot.weekday)"/>
+                        <t t-out="'%02d:%02d' % (int(slot.hour_from), round(slot.hour_from % 1 * 60))"/> -
+                        <t t-out="'%02d:%02d' % (int(slot.hour_to), round(slot.hour_to % 1 * 60))"/>
+                    </li>
+                </ul>
+                <div t-if="activity.description" t-out="activity.description" class="mb-3"/>
+                <div t-if="activity.requires_medical_clearance" class="alert alert-info">
+                    This activity requires a medical clearance. The school confirms the place once it is received.
+                </div>
+                <form t-if="registration_open and children" method="post" t-attf-action="/my/activities/{{ activity.id }}">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <h5>Register</h5>
+                    <div t-foreach="children" t-as="child" class="form-check">
+                        <t t-set="reg" t-value="existing.get(child.id)"/>
+                        <input class="form-check-input" type="checkbox" name="student_ids"
+                               t-att-value="child.id" t-attf-id="child_{{ child.id }}"
+                               t-att-disabled="reg and reg.state in ('confirmed', 'waitlisted')"/>
+                        <label class="form-check-label" t-attf-for="child_{{ child.id }}">
+                            <t t-out="child.name"/>
+                            <span t-if="reg and reg.state == 'confirmed'" class="badge text-bg-success">Registered</span>
+                            <span t-elif="reg and reg.state == 'waitlisted'" class="badge text-bg-warning">On waitlist</span>
+                        </label>
+                    </div>
+                    <div t-if="activity.consent_text" class="border rounded p-3 my-3">
+                        <div t-out="activity.consent_text"/>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="consent_accepted" id="consent_accepted" value="1"/>
+                            <label class="form-check-label" for="consent_accepted">I accept the terms above.</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-2">Register</button>
+                </form>
+                <div t-elif="not children" class="alert alert-warning">None of your children is eligible for this activity.</div>
+                <div t-else="" class="alert alert-secondary">Registration is closed.</div>
+            </div>
+        </t>
+    </template>
+</odoo>

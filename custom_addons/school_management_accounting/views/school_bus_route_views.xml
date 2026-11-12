@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_bus_route_tree" model="ir.ui.view">
+        <field name="name">school.bus.route.tree</field>
+        <field name="model">school.bus.route</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="school_id"/>
+                <field name="vehicle_id"/>
+                <field name="fee_structure_id"/>
+                <field name="fee_amount"/>
+                <field name="seats_taken"/>
+                <field name="seats_available"/>
+                <field name="capacity"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_bus_route_form" model="ir.ui.view">
+        <field name="name">school.bus.route.form</field>
+        <field name="model">school.bus.route</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Route Name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="school_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="vehicle_id"/>
+                            <field name="driver_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="fee_structure_id"/>
+                            <field name="fee_amount"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="capacity"/>
+                            <field name="seats_taken"/>
+                            <field name="seats_available"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Stops" name="stops">
+                            <field name="stop_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="address"/>
+                                    <field name="pickup_time" widget="float_time"/>
+                                    <field name="dropoff_time" widget="float_time"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Applications" name="applications">
+                            <field name="application_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="student_id"/>
+                                    <field name="stop_id"/>
+                                    <field name="state"/>
+                                    <field name="fee_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_bus_route" model="ir.actions.act_window">
+        <field name="name">Bus Routes</field>
+        <field name="res_model">school.bus.route</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

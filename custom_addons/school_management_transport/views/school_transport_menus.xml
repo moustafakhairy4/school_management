@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_school_transport"
+              name="Transport"
+              parent="school_management.menu_school_root"
+              sequence="25"
+              groups="group_school_bus_staff"/>
+
+    <menuitem id="menu_school_bus_trip"
+              name="Bus Runs"
+              parent="menu_school_transport"
+              action="action_school_bus_trip"
+              sequence="10"/>
+    <menuitem id="menu_school_bus_trip_line"
+              name="Bus Attendance"
+              parent="menu_school_transport"
+              action="action_school_bus_trip_line"
+              groups="group_school_transport"
+              sequence="20"/>
+    <menuitem id="menu_school_transport_route"
+              name="Routes &amp; Stops"
+              parent="menu_school_transport"
+              action="school_management_accounting.action_school_bus_route"
+              groups="group_school_transport"
+              sequence="30"/>
+    <menuitem id="menu_school_transport_application"
+              name="Bus Applications"
+              parent="menu_school_transport"
+              action="school_management_accounting.action_school_bus_application"
+              groups="group_school_transport"
+              sequence="40"/>
+    <menuitem id="menu_school_transport_vehicles"
+              name="Vehicles"
+              parent="menu_school_transport"
+              action="fleet.fleet_vehicle_action"
+              groups="group_school_transport"
+              sequence="50"/>
+</odoo>

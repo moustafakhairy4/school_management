@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_school_library_book_user,school.library.book.user,model_school_library_book,school_management.group_school_user,1,0,0,0
+access_school_library_book_librarian,school.library.book.librarian,model_school_library_book,group_school_librarian,1,1,1,0
+access_school_library_book_manager,school.library.book.manager,model_school_library_book,school_management.group_school_manager,1,1,1,1
+access_school_library_copy_user,school.library.copy.user,model_school_library_copy,school_management.group_school_user,1,0,0,0
+access_school_library_copy_librarian,school.library.copy.librarian,model_school_library_copy,group_school_librarian,1,1,1,0
+access_school_library_copy_manager,school.library.copy.manager,model_school_library_copy,school_management.group_school_manager,1,1,1,1
+access_school_library_borrow_user,school.library.borrow.user,model_school_library_borrow,school_management.group_school_user,1,0,0,0
+access_school_library_borrow_librarian,school.library.borrow.librarian,model_school_library_borrow,group_school_librarian,1,1,1,0
+access_school_library_borrow_manager,school.library.borrow.manager,model_school_library_borrow,school_management.group_school_manager,1,1,1,1

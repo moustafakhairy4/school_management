@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_admission_tree" model="ir.ui.view">
+        <field name="name">school.admission.tree</field>
+        <field name="model">school.admission</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="contact_name" string="Responsible"/>
+                <field name="student_names" string="Students"/>
+                <field name="student_count" string="# Students"/>
+                <field name="school_id"/>
+                <field name="academic_year_id"/>
+                <field name="phone"/>
+                <field name="email_from"/>
+                <field name="fee_amount" sum="Total"/>
+                <field name="state"/>
+                <field name="waitlist_position" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_admission_form" model="ir.ui.view">
+        <field name="name">school.admission.form</field>
+        <field name="model">school.admission</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit"
+                            invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_create_fee_order" type="object" string="Create Fee Order"
+                            invisible="state != 'submitted'" class="btn-primary"/>
+                    <button name="action_create_fee_order" type="object" string="Rebuild Fee Lines"
+                            invisible="state != 'fee_pending' or fee_order_count == 0"/>
+                    <button name="action_send_payment_link" type="object" string="Send Payment Link"
+                            invisible="state != 'fee_pending' or fee_order_count == 0"/>
+                    <button name="action_mark_paid" type="object" string="Mark Fee Paid"
+                            invisible="state != 'fee_pending'"/>
+                    <button name="action_convert_to_student" type="object" string="Convert / Enroll"
+                            invisible="state not in ('paid', 'waitlisted')" class="btn-primary"/>
+                    <button name="action_enroll_from_waitlist" type="object" string="Process Waitlist"
+                            invisible="state != 'waitlisted'"/>
+                    <button name="action_request_refund" type="object" string="Request Refund"
+                            invisible="state not in ('paid', 'done', 'waitlisted')"/>
+                    <button name="action_confirm_refund" type="object" string="Confirm Refunded"
+                            invisible="state != 'refund_pending'" class="btn-primary"/>
+                    <button name="action_withdraw" type="object" string="Withdraw"
+                            invisible="state not in ('paid', 'done', 'waitlisted', 'refund_pending')"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('done', 'refunded', 'withdrawn', 'cancelled')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state not in ('cancelled', 'withdrawn')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,fee_pending,paid,waitlisted,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_order" type="object"
+                                class="oe_stat_button" icon="fa-credit-card"
+                                invisible="fee_order_count == 0">
+                            <field name="fee_order_count" widget="statinfo" string="Fee Orders"/>
+                        </button>
+                        <button name="action_view_subscription_orders" type="object"
+                                class="oe_stat_button" icon="fa-refresh"
+                                invisible="subscription_order_count == 0">
+                            <field name="subscription_order_count" widget="statinfo"
+                                     string="Subscriptions"/>
+                        </button>
+                        <button name="action_view_student" type="object"
+                                class="oe_stat_button" icon="fa-graduation-cap"
+                                invisible="enrolled_student_count == 0">
+                            <field name="enrolled_student_count" widget="statinfo" string="Students"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="School">
+                            <field name="school_id" options="{'no_create': True}"/>
+                            <field name="academic_year_id" options="{'no_create': True}"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="fee_product_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="subscription_order_count" invisible="1"/>
+                            <field name="waitlist_date" invisible="state != 'waitlisted'"/>
+                            <field name="waitlist_position" invisible="state != 'waitlisted'"/>
+                            <field name="refund_move_id" readonly="1"
+                                      invisible="not refund_move_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Responsible">
+                            <field name="responsible_is_existing"/>
+                            <field name="existing_responsible_id"
+                                      required="responsible_is_existing"
+                                      invisible="not responsible_is_existing"
+                                      options="{'no_create': True, 'no_create_edit': True}"
+                                      context="{'default_type': 'contact', 'default_is_company': False}"/>
+                            <field name="contact_name"
+                                      required="not responsible_is_existing"
+                                      invisible="responsible_is_existing"/>
+                            <field name="title" options="{'no_open': True, 'no_create': True}"
+                                      invisible="responsible_is_existing"/>
+                            <field name="relation_type" required="1"/>
+                            <field name="email_from" widget="email"
+                                      required="not responsible_is_existing"
+                                      invisible="responsible_is_existing"/>
+                            <field name="email_cc" invisible="responsible_is_existing"/>
+                            <field name="function" invisible="responsible_is_existing"/>
+                            <field name="phone" widget="phone"
+                                      required="not responsible_is_existing"
+                                      invisible="responsible_is_existing"/>
+                            <field name="mobile" widget="phone"
+                                      invisible="responsible_is_existing"/>
+                            <field name="lang_id" invisible="responsible_is_existing"/>
+                            <field name="priority" widget="priority"
+                                      invisible="responsible_is_existing"/>
+                            <field name="tag_ids" widget="many2many_tags"
+                                      options="{'color_field': 'color'}"
+                                      invisible="responsible_is_existing"/>
+                            <field name="payer_id" readonly="1"
+                                      invisible="not payer_id"/>
+                        </group>
+                        <group string="Responsible Address"
+                               invisible="responsible_is_existing">
+                            <field name="street" placeholder="Street..."
+                                      required="not responsible_is_existing"/>
+                            <field name="street2"/>
+                            <field name="city"/>
+                            <field name="state_id"/>
+                            <field name="zip"/>
+                            <field name="country_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Students" name="students">
+                            <field name="student_line_ids"
+                                      context="{'default_school_id': school_id}">
+                                <tree>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="image_1920" widget="image" options="{'size': [40, 40]}"/>
+                                    <field name="name"/>
+                                    <field name="grade_level_id"/>
+                                    <field name="phone" widget="phone" optional="show"/>
+                                    <field name="email" widget="email" optional="show"/>
+                                    <field name="birth_date" optional="show"/>
+                                    <field name="gender" optional="show"/>
+                                    <field name="student_id" optional="show" readonly="1"/>
+                                    <field name="is_waitlisted" optional="show" readonly="1"/>
+                                    <field name="sale_order_id" optional="show" readonly="1"/>
+                                    <field name="fee_amount"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </tree>
+                                <form string="Student">
+                                    <sheet>
+                                        <field name="image_1920" widget="image" class="oe_avatar" required="1"/>
+                                        <div class="oe_title">
+                                            <h1>
+                                                <field name="name" placeholder="Student Name" required="1"/>
+                                            </h1>
+                                        </div>
+                                        <group>
+                                            <group>
+                                                <field name="grade_level_id" required="1"/>
+                                                <field name="grade_fee_id" invisible="1"/>
+                                                <field name="currency_id" invisible="1"/>
+                                                <field name="phone" widget="phone"/>
+                                                <field name="email" widget="email"/>
+                                                <field name="lang_id"/>
+                                                <field name="birth_date"/>
+                                                <field name="gender"/>
+                                                <field name="responsible_partner_id" invisible="1"/>
+                                                <field name="partner_id"
+                                                          readonly="student_id"
+                                                          invisible="not responsible_partner_id and not partner_id"
+                                                          options="{'no_create': True}"
+                                                          placeholder="Existing child of the responsible (optional)"/>
+                                                <field name="student_id" readonly="1"
+                                                          invisible="not student_id"/>
+                                                <field name="sale_order_id" readonly="1"
+                                                          invisible="not sale_order_id"/>
+                                                <field name="is_waitlisted" readonly="1"
+                                                          invisible="not is_waitlisted"/>
+                                            </group>
+                                            <group string="Address">
+                                                <field name="street"/>
+                                                <field name="street2"/>
+                                                <field name="city"/>
+                                                <field name="state_id"/>
+                                                <field name="zip"/>
+                                                <field name="country_id"/>
+                                                <field name="school_id" invisible="1"/>
+                                                <field name="company_id" invisible="1"/>
+                                                <field name="academic_year_id" invisible="1"/>
+                                            </group>
+                                        </group>
+                                        <group string="Optional Services"
+                                               col="1"
+                                               invisible="not grade_fee_id">
+                                            <div class="text-muted mb-2">
+                                                Select optional services from the grade fee plan
+                                                (bus, sport, etc.).
+                                            </div>
+                                            <field name="optional_service_ids"
+                                                     nolabel="1"
+                                                     widget="many2many_checkboxes"
+                                                     options="{'no_create': True}"/>
+                                        </group>
+                                        <group class="oe_subtotal_footer oe_right" name="student_fee_total">
+                                            <field name="fee_base_amount" readonly="1"/>
+                                            <field name="fee_optional_amount" readonly="1"
+                                                     invisible="fee_optional_amount == 0"/>
+                                            <field name="fee_amount" readonly="1"
+                                                     class="oe_subtotal_footer_separator"/>
+                                            <field name="fee_recurring_amount" readonly="1"
+                                                     invisible="fee_recurring_amount == 0"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Internal notes..."/>
+                        </page>
+                    </notebook>
+                    <group class="oe_subtotal_footer oe_right" name="admission_fee_total">
+                        <field name="fee_amount" readonly="1"
+                                 class="oe_subtotal_footer_separator"/>
+                        <field name="fee_recurring_amount" readonly="1"
+                                 invisible="fee_recurring_amount == 0"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_admission" model="ir.actions.act_window">
+        <field name="name">Admissions</field>
+        <field name="res_model">school.admission</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_school_admission_waitlist" model="ir.actions.act_window">
+        <field name="name">Admission Waitlist</field>
+        <field name="res_model">school.admission</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', '=', 'waitlisted')]</field>
+    </record>
+</odoo>

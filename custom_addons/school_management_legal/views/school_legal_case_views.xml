@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_legal_case_tree" model="ir.ui.view">
+        <field name="name">school.legal.case.tree</field>
+        <field name="model">school.legal.case</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="severity == 'critical'" decoration-warning="severity == 'high'">
+                <field name="name"/>
+                <field name="party_type"/>
+                <field name="student_id" optional="show"/>
+                <field name="teacher_id" optional="show"/>
+                <field name="case_type_id"/>
+                <field name="severity"/>
+                <field name="incident_date"/>
+                <field name="school_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_legal_case_form" model="ir.ui.view">
+        <field name="name">school.legal.case.form</field>
+        <field name="model">school.legal.case</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit"
+                            invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_start_review" type="object" string="Start Review"
+                            invisible="state != 'submitted'" class="btn-primary"
+                            groups="school_management_legal.group_school_legal"/>
+                    <button name="action_schedule_hearing" type="object" string="Schedule Hearing"
+                            invisible="state != 'under_review'" class="btn-primary"
+                            groups="school_management_legal.group_school_legal"/>
+                    <button name="action_record_decision" type="object" string="Record Decision"
+                            invisible="state != 'hearing'" class="btn-primary"
+                            groups="school_management_legal.group_school_legal"/>
+                    <button name="action_close" type="object" string="Close Case"
+                            invisible="state != 'decision'" class="btn-primary"
+                            groups="school_management_legal.group_school_legal"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('closed', 'cancelled')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,under_review,hearing,decision,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_add_action_log" type="object"
+                                class="oe_stat_button" icon="fa-list">
+                            <field name="action_count" widget="statinfo" string="Actions"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <h2><field name="summary" placeholder="Short case summary"/></h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="party_type" widget="radio"/>
+                            <field name="school_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="student_id" invisible="party_type != 'student'"
+                                      required="party_type == 'student'"/>
+                            <field name="teacher_id" invisible="party_type != 'teacher'"
+                                      required="party_type == 'teacher'"/>
+                            <field name="case_type_id"
+                                      domain="[('party_type', 'in', ['both', party_type])]"/>
+                            <field name="severity"/>
+                        </group>
+                        <group>
+                            <field name="incident_date"/>
+                            <field name="reported_date"/>
+                            <field name="reporter_id"/>
+                            <field name="responsible_id"/>
+                            <field name="decision_date"/>
+                            <field name="closed_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Incident" name="incident">
+                            <field name="description"/>
+                            <separator string="Evidence"/>
+                            <field name="evidence"/>
+                        </page>
+                        <page string="Decision &amp; Sanction" name="decision">
+                            <group>
+                                <field name="sanction"/>
+                                <field name="sanction_details"/>
+                            </group>
+                            <field name="decision"/>
+                        </page>
+                        <page string="Action Log" name="actions">
+                            <field name="action_ids">
+                                <tree editable="bottom">
+                                    <field name="action_date"/>
+                                    <field name="name"/>
+                                    <field name="user_id"/>
+                                    <field name="notes"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_legal_case_search" model="ir.ui.view">
+        <field name="name">school.legal.case.search</field>
+        <field name="model">school.legal.case</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="summary"/>
+                <field name="student_id"/>
+                <field name="teacher_id"/>
+                <field name="case_type_id"/>
+                <filter string="Students" name="students" domain="[('party_type', '=', 'student')]"/>
+                <filter string="Teachers" name="teachers" domain="[('party_type', '=', 'teacher')]"/>
+                <filter string="Open" name="open"
+                        domain="[('state', 'not in', ['closed', 'cancelled'])]"/>
+                <group>
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Severity" name="group_severity" context="{'group_by': 'severity'}"/>
+                    <filter string="School" name="group_school" context="{'group_by': 'school_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_legal_case" model="ir.actions.act_window">
+        <field name="name">Legal Cases</field>
+        <field name="res_model">school.legal.case</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+</odoo>

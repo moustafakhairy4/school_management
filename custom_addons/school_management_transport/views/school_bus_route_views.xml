@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_bus_route_form_transport" model="ir.ui.view">
+        <field name="name">school.bus.route.form.transport</field>
+        <field name="model">school.bus.route</field>
+        <field name="inherit_id" ref="school_management_accounting.view_school_bus_route_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_generate_today_trips" type="object" string="Generate Today's Runs" class="btn-primary"/>
+                    <button name="action_generate_tracking_token" type="object" string="New GPS Token"
+                            groups="school_management.group_school_manager"/>
+                </header>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_trips" type="object" class="oe_stat_button" icon="fa-bus">
+                        <span class="o_stat_text">Runs</span>
+                    </button>
+                </div>
+            </xpath>
+            <field name="driver_id" position="after">
+                <field name="driver_employee_id"/>
+                <field name="attendant_id"/>
+                <field name="service"/>
+                <field name="run_weekdays"/>
+            </field>
+            <xpath expr="//field[@name='stop_ids']/tree/field[@name='dropoff_time']" position="after">
+                <field name="latitude" optional="hide"/>
+                <field name="longitude" optional="hide"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="GPS Tracking" name="gps" groups="school_management.group_school_manager">
+                    <group>
+                        <group>
+                            <field name="last_latitude"/>
+                            <field name="last_longitude"/>
+                            <field name="last_position_at"/>
+                        </group>
+                        <group>
+                            <field name="tracking_token" password="True"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">
+                        Trackers POST JSON-RPC to <code>/school/transport/position</code> with
+                        <code>route_code</code>, <code>token</code>, <code>latitude</code> and <code>longitude</code>.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

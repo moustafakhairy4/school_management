@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_parent_event_wizard_form" model="ir.ui.view">
+        <field name="name">school.parent.event.wizard.form</field>
+        <field name="model">school.parent.event.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Notify Parents">
+                <group>
+                    <group>
+                        <field name="school_id"/>
+                        <field name="class_ids" widget="many2many_tags"/>
+                        <field name="student_ids" widget="many2many_tags"/>
+                        <field name="trip_id"/>
+                        <field name="parent_count"/>
+                    </group>
+                    <group>
+                        <field name="subject"/>
+                    </group>
+                </group>
+                <group string="Message">
+                    <field name="body" nolabel="1"/>
+                </group>
+                <group string="Recipients">
+                    <field name="recipient_ids" nolabel="1" widget="many2many_tags" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_send" type="object" string="Send to Parents"
+                            class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_parent_event_wizard" model="ir.actions.act_window">
+        <field name="name">Notify Parents (Bulk Event)</field>
+        <field name="res_model">school.parent.event.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

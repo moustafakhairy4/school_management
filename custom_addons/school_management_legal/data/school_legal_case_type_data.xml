@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="case_type_misconduct" model="school.legal.case.type">
+        <field name="name">Misconduct</field>
+        <field name="code">MISCONDUCT</field>
+        <field name="party_type">both</field>
+        <field name="severity_default">medium</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="case_type_attendance" model="school.legal.case.type">
+        <field name="name">Attendance Violation</field>
+        <field name="code">ATTENDANCE</field>
+        <field name="party_type">both</field>
+        <field name="severity_default">low</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="case_type_academic_dishonesty" model="school.legal.case.type">
+        <field name="name">Academic Dishonesty</field>
+        <field name="code">ACADEMIC</field>
+        <field name="party_type">student</field>
+        <field name="severity_default">high</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="case_type_violence" model="school.legal.case.type">
+        <field name="name">Violence / Harassment</field>
+        <field name="code">VIOLENCE</field>
+        <field name="party_type">both</field>
+        <field name="severity_default">critical</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="case_type_policy_breach" model="school.legal.case.type">
+        <field name="name">Policy Breach</field>
+        <field name="code">POLICY</field>
+        <field name="party_type">teacher</field>
+        <field name="severity_default">high</field>
+        <field name="sequence">50</field>
+    </record>
+</odoo>

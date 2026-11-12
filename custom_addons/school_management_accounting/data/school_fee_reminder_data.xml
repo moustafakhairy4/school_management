@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_fee_overdue" model="mail.template">
+        <field name="name">School: Overdue Fee Reminder</field>
+        <field name="model_id" ref="model_school_fee"/>
+        <field name="subject">Payment reminder: {{ object.name }} for {{ object.student_id.name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.student_id.get_fee_payer().id }}</field>
+        <field name="body_html" type="html">
+<div>
+    <p>Dear <t t-out="object.student_id.get_fee_payer().name or ''"/>,</p>
+    <p>
+        Our records show an overdue balance of
+        <strong t-out="format_amount(object.amount_residual, object.currency_id)"/>
+        on <t t-out="object.name"/> for <t t-out="object.student_id.name"/>.
+        The installment was due on <t t-out="format_date(object.date_due)"/>.
+    </p>
+    <p>Please settle the amount at your earliest convenience, or contact the school office if you already paid or need a payment plan.</p>
+    <p>Kind regards,<br/><t t-out="object.school_id.name or ''"/></p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_school_legal_case_type_user,school.legal.case.type.user,model_school_legal_case_type,school_management.group_school_user,1,0,0,0
+access_school_legal_case_type_legal,school.legal.case.type.legal,model_school_legal_case_type,group_school_legal,1,1,1,0
+access_school_legal_case_type_manager,school.legal.case.type.manager,model_school_legal_case_type,school_management.group_school_manager,1,1,1,1
+access_school_legal_case_user,school.legal.case.user,model_school_legal_case,school_management.group_school_user,1,0,0,0
+access_school_legal_case_legal,school.legal.case.legal,model_school_legal_case,group_school_legal,1,1,1,0
+access_school_legal_case_manager,school.legal.case.manager,model_school_legal_case,school_management.group_school_manager,1,1,1,1
+access_school_legal_case_action_user,school.legal.case.action.user,model_school_legal_case_action,school_management.group_school_user,1,0,0,0
+access_school_legal_case_action_legal,school.legal.case.action.legal,model_school_legal_case_action,group_school_legal,1,1,1,1
+access_school_legal_case_action_manager,school.legal.case.action.manager,model_school_legal_case_action,school_management.group_school_manager,1,1,1,1

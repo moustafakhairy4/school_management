@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_config_settings_school_library" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.school.library</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="school_management.res_config_settings_view_form_school"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='school_management']" position="inside">
+                <block title="Library" name="school_library_settings">
+                    <setting string="Default borrow duration"
+                             help="Number of days a student can keep a book.">
+                        <field name="school_library_borrow_days"/>
+                    </setting>
+                    <setting string="Max active borrows"
+                             help="Maximum books a student may borrow at the same time.">
+                        <field name="school_library_max_active_borrows"/>
+                    </setting>
+                    <setting string="Fines"
+                             help="Late fine per day and the fee charged for a lost book (0 disables).">
+                        <div class="row">
+                            <label for="school_library_fine_per_day" class="col-lg-5 o_light_label"/>
+                            <field name="school_library_fine_per_day"/>
+                        </div>
+                        <div class="row">
+                            <label for="school_library_lost_book_fee" class="col-lg-5 o_light_label"/>
+                            <field name="school_library_lost_book_fee"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

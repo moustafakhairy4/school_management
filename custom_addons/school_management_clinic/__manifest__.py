@@ -1,0 +1,35 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'School Clinic',
+    'version': '17.0.1.4.0',
+    'summary': 'School clinic: medical profiles, doctors, student visits and medical product consumption',
+    'category': 'Education',
+    'author': 'Paessler GmbH',
+    'license': 'LGPL-3',
+    'depends': [
+        'school_management',
+        'hr',
+        'stock',
+        'product',
+        'mail',
+    ],
+    'data': [
+        'security/school_doctor_security.xml',
+        'security/school_clinic_company_rules.xml',
+        'security/ir.model.access.csv',
+        'data/ir_sequence_data.xml',
+        'data/product_data.xml',
+        'data/mail_template_data.xml',
+        'views/product_template_views.xml',
+        'views/school_doctor_views.xml',
+        'views/school_doctor_visit_views.xml',
+        'views/school_student_views.xml',
+        'views/school_doctor_menus.xml',
+    ],
+    'demo': [
+        'demo/demo.xml',
+    ],
+    'post_init_hook': 'post_init_hook',
+    'installable': True,
+    'application': False,
+}

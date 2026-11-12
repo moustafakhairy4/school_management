@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================== School (Academics) ===================== -->
+    <menuitem id="menu_school_root"
+              name="School"
+              web_icon="school_management,static/description/icon.png"
+              sequence="1"/>
+
+    <menuitem id="menu_school_operations"
+              name="Operations"
+              parent="menu_school_root"
+              sequence="10"/>
+
+    <menuitem id="menu_school_class"
+              name="Classes"
+              parent="menu_school_operations"
+              action="action_school_class"
+              sequence="20"/>
+
+    <!-- Exams top menu: exams and their student results -->
+    <menuitem id="menu_school_exams_root"
+              name="Exams"
+              parent="menu_school_root"
+              sequence="12"/>
+
+    <menuitem id="menu_school_exam"
+              name="Exams"
+              parent="menu_school_exams_root"
+              action="action_school_exam"
+              sequence="10"/>
+
+    <menuitem id="menu_school_exam_result"
+              name="Results"
+              parent="menu_school_exams_root"
+              action="action_school_exam_result"
+              sequence="20"/>
+
+    <menuitem id="menu_school_attendance"
+              name="Attendance"
+              parent="menu_school_operations"
+              action="action_school_attendance_sheet"
+              sequence="35"/>
+
+    <menuitem id="menu_school_timetable"
+              name="Timetables"
+              parent="menu_school_operations"
+              action="action_school_timetable"
+              sequence="36"/>
+
+    <menuitem id="menu_school_teaching_assignment"
+              name="Teaching Assignments"
+              parent="menu_school_operations"
+              action="action_school_teaching_assignment"
+              sequence="37"/>
+
+    <!-- Kept for XML ids used by other modules; hidden from School app -->
+    <menuitem id="menu_school_student"
+              name="Students"
+              parent="menu_school_operations"
+              action="action_school_student"
+              sequence="10"
+              active="False"/>
+
+    <menuitem id="menu_school_parent"
+              name="Responsibles"
+              parent="menu_school_operations"
+              action="action_school_parent_relation"
+              sequence="40"
+              active="False"/>
+
+    <menuitem id="menu_school_parent_request"
+              name="Parent Requests"
+              parent="menu_school_operations"
+              action="action_school_parent_request"
+              sequence="45"
+              active="False"/>
+
+    <menuitem id="menu_school_configuration"
+              name="Configuration"
+              parent="menu_school_root"
+              sequence="90"/>
+
+    <menuitem id="menu_school_settings"
+              name="Settings"
+              parent="menu_school_configuration"
+              action="action_school_config_settings"
+              groups="base.group_system"
+              sequence="5"/>
+
+    <menuitem id="menu_school_school"
+              name="Schools"
+              parent="menu_school_configuration"
+              action="action_school_school"
+              sequence="10"/>
+
+    <menuitem id="menu_school_academic_year"
+              name="Academic Years"
+              parent="menu_school_configuration"
+              action="action_school_academic_year"
+              sequence="20"/>
+
+    <menuitem id="menu_school_grade_level"
+              name="Grade Levels"
+              parent="menu_school_configuration"
+              action="action_school_grade_level"
+              sequence="30"/>
+
+    <menuitem id="menu_school_subject"
+              name="Subjects"
+              parent="menu_school_configuration"
+              action="action_school_subject"
+              sequence="40"/>
+
+    <menuitem id="menu_school_teacher"
+              name="Teachers"
+              parent="menu_school_configuration"
+              action="action_school_teacher"
+              sequence="50"/>
+
+    <!-- ===================== Responsibles & Legal ===================== -->
+    <menuitem id="menu_school_parents_legal_root"
+              name="Responsibles &amp; Legal"
+              web_icon="school_management,static/description/icon_parents_legal.png"
+              sequence="6"/>
+
+    <menuitem id="menu_school_parents_legal_tickets"
+              name="Parent Tickets"
+              parent="menu_school_parents_legal_root"
+              sequence="10"/>
+
+    <menuitem id="menu_school_parents_legal_parent_request"
+              name="Parent Requests"
+              parent="menu_school_parents_legal_tickets"
+              action="action_school_parent_request"
+              sequence="10"/>
+
+    <menuitem id="menu_school_parents_legal_people"
+              name="People"
+              parent="menu_school_parents_legal_root"
+              sequence="20"/>
+
+    <menuitem id="menu_school_parents_legal_students"
+              name="Students"
+              parent="menu_school_parents_legal_people"
+              action="action_school_student"
+              sequence="10"/>
+
+    <menuitem id="menu_school_parents_legal_parents"
+              name="Responsibles"
+              parent="menu_school_parents_legal_people"
+              action="action_school_parent_relation"
+              sequence="20"/>
+
+    <menuitem id="menu_school_parents_legal_configuration"
+              name="Configuration"
+              parent="menu_school_parents_legal_root"
+              sequence="90"/>
+
+    <menuitem id="menu_school_parents_legal_config_school"
+              name="Schools"
+              parent="menu_school_parents_legal_configuration"
+              action="action_school_school"
+              sequence="10"/>
+</odoo>

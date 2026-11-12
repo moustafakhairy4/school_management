@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_exam_form_academics" model="ir.ui.view">
+        <field name="name">school.exam.form.academics</field>
+        <field name="model">school.exam</field>
+        <field name="inherit_id" ref="school_management.view_school_exam_form"/>
+        <field name="arch" type="xml">
+            <field name="max_score" position="after">
+                <field name="term_id"/>
+                <field name="assessment_type_id"/>
+                <field name="weight"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_school_exam_tree_academics" model="ir.ui.view">
+        <field name="name">school.exam.tree.academics</field>
+        <field name="model">school.exam</field>
+        <field name="inherit_id" ref="school_management.view_school_exam_tree"/>
+        <field name="arch" type="xml">
+            <field name="exam_date" position="after">
+                <field name="term_id" optional="show"/>
+                <field name="assessment_type_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_school_exam_search_academics" model="ir.ui.view">
+        <field name="name">school.exam.search.academics</field>
+        <field name="model">school.exam</field>
+        <field name="inherit_id" ref="school_management.view_school_exam_search"/>
+        <field name="arch" type="xml">
+            <field name="subject_id" position="after">
+                <field name="term_id"/>
+                <field name="assessment_type_id"/>
+            </field>
+            <filter name="group_state" position="before">
+                <filter name="group_term" string="Term" context="{'group_by': 'term_id'}"/>
+            </filter>
+            <filter name="group_exam_date" position="before">
+                <filter name="group_assessment_type" string="Assessment Type"
+                        context="{'group_by': 'assessment_type_id'}"/>
+                <filter name="group_weight" string="Weight" context="{'group_by': 'weight'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <!-- Default grouping: Subject, then Term, then Status (numbers set the order) -->
+    <record id="school_management.action_school_exam" model="ir.actions.act_window">
+        <field name="context">{'search_default_group_subject': 1, 'search_default_group_term': 2, 'search_default_group_state': 3}</field>
+    </record>
+
+    <!-- ===================== Exam Results ===================== -->
+    <record id="view_school_exam_result_tree_academics" model="ir.ui.view">
+        <field name="name">school.exam.result.tree.academics</field>
+        <field name="model">school.exam.result</field>
+        <field name="inherit_id" ref="school_management.view_school_exam_result_tree"/>
+        <field name="arch" type="xml">
+            <field name="exam_date" position="after">
+                <field name="term_id" optional="show"/>
+                <field name="assessment_type_id" optional="show"/>
+                <field name="weight" optional="hide"/>
+            </field>
+            <field name="max_score" position="after">
+                <field name="percentage" string="Score %" avg="Average" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_school_exam_result_form_academics" model="ir.ui.view">
+        <field name="name">school.exam.result.form.academics</field>
+        <field name="model">school.exam.result</field>
+        <field name="inherit_id" ref="school_management.view_school_exam_result_form"/>
+        <field name="arch" type="xml">
+            <field name="exam_date" position="after">
+                <field name="term_id"/>
+                <field name="assessment_type_id"/>
+                <field name="weight"/>
+            </field>
+            <field name="max_score" position="after">
+                <field name="percentage" string="Score %"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Default grouping: Student, then Term (the numbers set the group order) -->
+    <record id="school_management.action_school_exam_result" model="ir.actions.act_window">
+        <field name="context">{'search_default_group_student': 1, 'search_default_group_term': 2}</field>
+    </record>
+
+    <record id="view_school_exam_result_search_academics" model="ir.ui.view">
+        <field name="name">school.exam.result.search.academics</field>
+        <field name="model">school.exam.result</field>
+        <field name="inherit_id" ref="school_management.view_school_exam_result_search"/>
+        <field name="arch" type="xml">
+            <field name="subject_id" position="after">
+                <field name="term_id"/>
+                <field name="assessment_type_id"/>
+            </field>
+            <filter name="group_exam_date" position="before">
+                <filter name="group_term" string="Term" context="{'group_by': 'term_id'}"/>
+                <filter name="group_assessment_type" string="Assessment Type"
+                        context="{'group_by': 'assessment_type_id'}"/>
+            </filter>
+            <xpath expr="//searchpanel/field[@name='school_id']" position="after">
+                <field name="term_id" icon="fa-calendar" enable_counters="1"/>
+            </xpath>
+            <xpath expr="//searchpanel/field[@name='subject_id']" position="after">
+                <field name="assessment_type_id" icon="fa-tasks" select="multi" enable_counters="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

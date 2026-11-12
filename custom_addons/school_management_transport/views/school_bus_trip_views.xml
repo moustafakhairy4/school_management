@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_bus_trip_tree" model="ir.ui.view">
+        <field name="name">school.bus.trip.tree</field>
+        <field name="model">school.bus.trip</field>
+        <field name="arch" type="xml">
+            <tree decoration-info="state == 'in_progress'" decoration-muted="state in ('done', 'cancelled')">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="direction"/>
+                <field name="route_id"/>
+                <field name="vehicle_id"/>
+                <field name="driver_employee_id"/>
+                <field name="attendant_id" optional="show"/>
+                <field name="expected_count"/>
+                <field name="onboard_count"/>
+                <field name="absent_count"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_bus_trip_kanban" model="ir.ui.view">
+        <field name="name">school.bus.trip.kanban</field>
+        <field name="model">school.bus.trip</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="route_id"/></strong>
+                            <div><field name="direction"/> - <field name="date"/></div>
+                            <div><i class="fa fa-bus" title="Vehicle"/> <field name="vehicle_id"/></div>
+                            <div>
+                                <span class="badge text-bg-info"><field name="onboard_count"/> on board</span>
+                                <span class="badge text-bg-secondary"><field name="pending_count"/> waiting</span>
+                                <span class="badge text-bg-warning"><field name="absent_count"/> absent</span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_school_bus_trip_form" model="ir.ui.view">
+        <field name="name">school.bus.trip.form</field>
+        <field name="model">school.bus.trip</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="Start Run" class="btn-primary" invisible="state != 'planned'"/>
+                    <button name="action_reload_students" type="object" string="Reload Students" invisible="state != 'planned'"/>
+                    <button name="action_finish" type="object" string="Complete Run" class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('done', 'cancelled')"
+                            groups="school_management_transport.group_school_transport"/>
+                    <field name="state" widget="statusbar" statusbar_visible="planned,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="route_id" readonly="state != 'planned'"/>
+                            <field name="vehicle_id"/>
+                            <field name="date" readonly="state != 'planned'"/>
+                            <field name="direction" readonly="state != 'planned'"/>
+                            <field name="school_id"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="driver_employee_id"/>
+                            <field name="attendant_id"/>
+                            <field name="started_at"/>
+                            <field name="finished_at"/>
+                            <field name="expected_count"/>
+                            <field name="onboard_count"/>
+                            <field name="absent_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Students" name="students">
+                            <field name="line_ids">
+                                <tree editable="bottom" create="0"
+                                      decoration-success="status == 'dropped'"
+                                      decoration-info="status == 'boarded'"
+                                      decoration-warning="status == 'absent'">
+                                    <field name="stop_sequence" column_invisible="1"/>
+                                    <field name="stop_id"/>
+                                    <field name="student_id" readonly="1"/>
+                                    <field name="status" readonly="1"/>
+                                    <field name="boarded_at" optional="show"/>
+                                    <field name="dropped_at" optional="show"/>
+                                    <field name="handed_to_id" optional="show"/>
+                                    <field name="note" optional="show"/>
+                                    <button name="action_board" type="object" string="Board" icon="fa-sign-in"
+                                            class="btn-primary" invisible="status != 'expected'"/>
+                                    <button name="action_drop" type="object" string="Drop" icon="fa-sign-out"
+                                            invisible="status != 'boarded'"/>
+                                    <button name="action_absent" type="object" string="Absent" icon="fa-user-times"
+                                            invisible="status != 'expected'"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Incidents &amp; Tracking" name="incidents">
+                            <field name="incident_notes" placeholder="Breakdown, delay, behavior incident..."/>
+                            <group>
+                                <field name="last_latitude"/>
+                                <field name="last_longitude"/>
+                                <field name="last_position_at"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_bus_trip_search" model="ir.ui.view">
+        <field name="name">school.bus.trip.search</field>
+        <field name="model">school.bus.trip</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="route_id"/>
+                <field name="vehicle_id"/>
+                <filter string="Today" name="today" domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Morning" name="morning" domain="[('direction', '=', 'morning')]"/>
+                <filter string="Afternoon" name="afternoon" domain="[('direction', '=', 'afternoon')]"/>
+                <filter string="On the Road" name="in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Route" name="group_route" context="{'group_by': 'route_id'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_bus_trip" model="ir.actions.act_window">
+        <field name="name">Bus Runs</field>
+        <field name="res_model">school.bus.trip</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_school_bus_trip_search"/>
+        <field name="context">{'search_default_today': 1}</field>
+    </record>
+
+    <record id="view_school_bus_trip_line_tree" model="ir.ui.view">
+        <field name="name">school.bus.trip.line.tree</field>
+        <field name="model">school.bus.trip.line</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date"/>
+                <field name="direction"/>
+                <field name="route_id"/>
+                <field name="student_id"/>
+                <field name="stop_id"/>
+                <field name="status"/>
+                <field name="boarded_at"/>
+                <field name="dropped_at"/>
+                <field name="handed_to_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_school_bus_trip_line" model="ir.actions.act_window">
+        <field name="name">Bus Attendance</field>
+        <field name="res_model">school.bus.trip.line</field>
+        <field name="view_mode">tree,pivot</field>
+    </record>
+</odoo>

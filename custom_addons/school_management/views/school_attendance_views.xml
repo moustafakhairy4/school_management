@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_attendance_sheet_tree" model="ir.ui.view">
+        <field name="name">school.attendance.sheet.tree</field>
+        <field name="model">school.attendance.sheet</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="class_id"/>
+                <field name="teacher_id"/>
+                <field name="subject_id"/>
+                <field name="present_count"/>
+                <field name="absent_count"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_attendance_sheet_form" model="ir.ui.view">
+        <field name="name">school.attendance.sheet.form</field>
+        <field name="model">school.attendance.sheet</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate_lines" type="object" string="Load Students"
+                            invisible="state == 'done'"/>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            class="btn-primary" invisible="state == 'done'"/>
+                    <button name="action_draft" type="object" string="Reset to Draft"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="school_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="class_id"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="teacher_id"/>
+                            <field name="subject_id"/>
+                            <field name="present_count"/>
+                            <field name="absent_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Attendance" name="attendance">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="student_id" domain="[('class_id', '=', parent.class_id)]"/>
+                                    <field name="status"/>
+                                    <field name="note"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_attendance_sheet" model="ir.actions.act_window">
+        <field name="name">Attendance</field>
+        <field name="res_model">school.attendance.sheet</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

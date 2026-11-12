@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_report_card_published" model="mail.template">
+        <field name="name">School: Report Card Published</field>
+        <field name="model_id" ref="model_school_report_card"/>
+        <field name="subject">Report card {{ object.term_id.name }} - {{ object.student_id.name }}</field>
+        <field name="email_from">{{ (object.school_id.email or object.env.company.email or user.email_formatted) }}</field>
+        <field name="partner_to">{{ ','.join(str(p.id) for p in object.student_id.get_parents_with_email()) }}</field>
+        <field name="report_template_ids" eval="[(4, ref('school_management_academics.action_report_report_card'))]"/>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+            <div style="margin:0px;padding:0px;">
+                <p>Dear parent,</p>
+                <p>
+                    The report card of <strong><t t-out="object.student_id.name"/></strong>
+                    for <strong><t t-out="object.term_id.name"/></strong>
+                    (<t t-out="object.academic_year_id.name"/>) is attached.
+                </p>
+                <ul>
+                    <li>Average: <t t-out="'%.1f' % object.average_percentage"/> %
+                        <t t-if="object.overall_grade">(<t t-out="object.overall_grade"/>)</t></li>
+                    <li>GPA: <t t-out="'%.2f' % object.gpa"/></li>
+                    <li>Days absent: <t t-out="object.days_absent"/></li>
+                </ul>
+                <p t-if="object.homeroom_comment">Homeroom teacher: <t t-out="object.homeroom_comment"/></p>
+                <p>Best regards,<br/><t t-out="object.school_id.name"/></p>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_absence_alert" model="mail.template">
+        <field name="name">School: Absence Alert</field>
+        <field name="model_id" ref="school_management.model_school_attendance_line"/>
+        <field name="subject">{{ object.student_id.name }} was marked {{ dict(object._fields['status'].selection).get(object.status) }} on {{ object.date }}</field>
+        <field name="email_from">{{ (object.school_id.email or object.env.company.email or user.email_formatted) }}</field>
+        <field name="partner_to">{{ ','.join(str(p.id) for p in object.student_id.get_parents_with_email()) }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+            <div style="margin:0px;padding:0px;">
+                <p>Dear parent,</p>
+                <p>
+                    <strong><t t-out="object.student_id.name"/></strong> was marked
+                    <strong><t t-out="dict(object._fields['status'].selection).get(object.status)"/></strong>
+                    in class <t t-out="object.class_id.name"/> on <t t-out="object.date"/>
+                    <t t-if="object.sheet_id.subject_id">(<t t-out="object.sheet_id.subject_id.name"/>)</t>.
+                </p>
+                <p t-if="object.note">Note: <t t-out="object.note"/></p>
+                <p>If this is unexpected, please contact the school or submit an absence request on the parent portal.</p>
+                <p>Best regards,<br/><t t-out="object.school_id.name"/></p>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_behavior_note" model="mail.template">
+        <field name="name">School: Behavior Note</field>
+        <field name="model_id" ref="model_school_behavior_note"/>
+        <field name="subject">Behavior note for {{ object.student_id.name }}: {{ object.category_id.name }}</field>
+        <field name="email_from">{{ (object.school_id.email or object.env.company.email or user.email_formatted) }}</field>
+        <field name="partner_to">{{ ','.join(str(p.id) for p in object.student_id.get_parents_with_email()) }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+            <div style="margin:0px;padding:0px;">
+                <p>Dear parent,</p>
+                <p>
+                    A <t t-out="'positive' if object.note_type == 'positive' else 'behavior'"/> note was recorded for
+                    <strong><t t-out="object.student_id.name"/></strong> on <t t-out="object.date"/>:
+                    <strong><t t-out="object.category_id.name"/></strong>.
+                </p>
+                <p t-if="object.description"><t t-out="object.description"/></p>
+                <p>Best regards,<br/><t t-out="object.school_id.name"/></p>
+            </div>
+        </field>
+    </record>
+</odoo>

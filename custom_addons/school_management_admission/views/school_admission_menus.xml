@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_school_admissions_root"
+              name="Admissions"
+              web_icon="school_management_admission,static/description/icon.png"
+              sequence="2"/>
+
+    <menuitem id="menu_school_admissions_admission"
+              name="Admission"
+              parent="menu_school_admissions_root"
+              sequence="10"/>
+
+    <menuitem id="menu_school_admission"
+              name="Applications"
+              parent="menu_school_admissions_admission"
+              action="action_school_admission"
+              sequence="10"/>
+
+    <menuitem id="menu_school_admission_waitlist"
+              name="Admission Waitlist"
+              parent="menu_school_admissions_admission"
+              action="action_school_admission_waitlist"
+              sequence="20"/>
+
+    <menuitem id="menu_school_admissions_students"
+              name="Students"
+              parent="menu_school_admissions_root"
+              sequence="20"/>
+
+    <menuitem id="menu_school_admissions_student"
+              name="Students"
+              parent="menu_school_admissions_students"
+              action="school_management.action_school_student"
+              sequence="10"/>
+
+    <menuitem id="menu_school_admissions_parents"
+              name="Responsibles"
+              parent="menu_school_admissions_students"
+              action="school_management.action_school_parent_relation"
+              sequence="20"/>
+
+    <menuitem id="menu_school_admissions_configuration"
+              name="Configuration"
+              parent="menu_school_admissions_root"
+              sequence="90"/>
+
+    <menuitem id="menu_school_admissions_settings"
+              name="Settings"
+              parent="menu_school_admissions_configuration"
+              action="school_management.action_school_config_settings"
+              groups="base.group_system"
+              sequence="5"/>
+
+    <menuitem id="menu_school_admissions_config_school"
+              name="Schools"
+              parent="menu_school_admissions_configuration"
+              action="school_management.action_school_school"
+              sequence="10"/>
+
+    <menuitem id="menu_school_admissions_config_year"
+              name="Academic Years"
+              parent="menu_school_admissions_configuration"
+              action="school_management.action_school_academic_year"
+              sequence="20"/>
+
+    <menuitem id="menu_school_admissions_config_grade"
+              name="Grade Levels"
+              parent="menu_school_admissions_configuration"
+              action="school_management.action_school_grade_level"
+              sequence="30"/>
+
+    <menuitem id="menu_school_admissions_config_subject"
+              name="Subjects"
+              parent="menu_school_admissions_configuration"
+              action="school_management.action_school_subject"
+              sequence="40"/>
+
+    <menuitem id="menu_school_admissions_config_teacher"
+              name="Teachers"
+              parent="menu_school_admissions_configuration"
+              action="school_management.action_school_teacher"
+              sequence="50"/>
+</odoo>

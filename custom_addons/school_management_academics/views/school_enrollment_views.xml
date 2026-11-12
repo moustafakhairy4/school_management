@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_enrollment_tree" model="ir.ui.view">
+        <field name="name">school.enrollment.tree</field>
+        <field name="model">school.enrollment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="student_id"/>
+                <field name="academic_year_id"/>
+                <field name="grade_level_id"/>
+                <field name="class_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="year_result" widget="badge" decoration-success="year_result == 'passed'" decoration-danger="year_result == 'failed'"/>
+                <field name="average_percentage"/>
+                <field name="result" widget="badge" decoration-info="result == 'in_progress'" decoration-success="result in ('promoted', 'graduated')" decoration-warning="result == 'repeated'" decoration-muted="result in ('withdrawn', 'transferred')"/>
+                <field name="note" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_enrollment_search" model="ir.ui.view">
+        <field name="name">school.enrollment.search</field>
+        <field name="model">school.enrollment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="academic_year_id"/>
+                <field name="class_id"/>
+                <filter string="Current" name="current" domain="[('result', '=', 'in_progress')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Academic Year" name="group_year" context="{'group_by': 'academic_year_id'}"/>
+                    <filter string="Result" name="group_result" context="{'group_by': 'result'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_enrollment" model="ir.actions.act_window">
+        <field name="name">Enrollment History</field>
+        <field name="res_model">school.enrollment</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="search_view_id" ref="view_school_enrollment_search"/>
+    </record>
+</odoo>

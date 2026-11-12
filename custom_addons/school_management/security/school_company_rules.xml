@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+    <!-- Multi-company isolation for internal school users -->
+    <record id="school_school_company_rule" model="ir.rule">
+        <field name="name">School: multi-company</field>
+        <field name="model_id" ref="model_school_school"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_academic_year_company_rule" model="ir.rule">
+        <field name="name">Academic Year: multi-company</field>
+        <field name="model_id" ref="model_school_academic_year"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_academic_year_grade_fee_company_rule" model="ir.rule">
+        <field name="name">Academic Year Grade Fee: multi-company</field>
+        <field name="model_id" ref="model_school_academic_year_grade_fee"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_academic_year_fee_line_company_rule" model="ir.rule">
+        <field name="name">Academic Year Fee Line: multi-company</field>
+        <field name="model_id" ref="model_school_academic_year_fee_line"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_academic_year_optional_service_company_rule" model="ir.rule">
+        <field name="name">Academic Year Optional Service: multi-company</field>
+        <field name="model_id" ref="model_school_academic_year_optional_service"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_grade_level_company_rule" model="ir.rule">
+        <field name="name">Grade Level: multi-company</field>
+        <field name="model_id" ref="model_school_grade_level"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_subject_company_rule" model="ir.rule">
+        <field name="name">Subject: multi-company</field>
+        <field name="model_id" ref="model_school_subject"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_teacher_company_rule" model="ir.rule">
+        <field name="name">Teacher: multi-company</field>
+        <field name="model_id" ref="model_school_teacher"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_class_company_rule" model="ir.rule">
+        <field name="name">Class: multi-company</field>
+        <field name="model_id" ref="model_school_class"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_student_company_rule" model="ir.rule">
+        <field name="name">Student: multi-company</field>
+        <field name="model_id" ref="model_school_student"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_parent_relation_company_rule" model="ir.rule">
+        <field name="name">Parent Relation: multi-company</field>
+        <field name="model_id" ref="model_school_parent_relation"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_exam_company_rule" model="ir.rule">
+        <field name="name">Exam: multi-company</field>
+        <field name="model_id" ref="model_school_exam"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_exam_result_company_rule" model="ir.rule">
+        <field name="name">Exam Result: multi-company</field>
+        <field name="model_id" ref="model_school_exam_result"/>
+        <field name="domain_force">['|', ('school_id.company_id', '=', False), ('school_id.company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_teaching_assignment_company_rule" model="ir.rule">
+        <field name="name">Teaching Assignment: multi-company</field>
+        <field name="model_id" ref="model_school_teaching_assignment"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_timetable_company_rule" model="ir.rule">
+        <field name="name">Timetable: multi-company</field>
+        <field name="model_id" ref="model_school_timetable"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_attendance_sheet_company_rule" model="ir.rule">
+        <field name="name">Attendance Sheet: multi-company</field>
+        <field name="model_id" ref="model_school_attendance_sheet"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_attendance_line_company_rule" model="ir.rule">
+        <field name="name">Attendance Line: multi-company</field>
+        <field name="model_id" ref="model_school_attendance_line"/>
+        <field name="domain_force">['|', ('school_id.company_id', '=', False), ('school_id.company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_parent_request_company_rule" model="ir.rule">
+        <field name="name">Parent Request: multi-company</field>
+        <field name="model_id" ref="model_school_parent_request"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+</odoo>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Standard structure (also auto-created for every new school):
+        - Kindergarten (1), Kindergarten (2)
+        - Primary 1 .. Primary 6
+        - Secondary 1 .. Secondary 3
+
+        Explicit XML records keep stable xmlids for the demo school.
+    -->
+    <data noupdate="1">
+        <!-- Kindergarten -->
+        <record id="grade_level_kg1" model="school.grade.level">
+            <field name="name">Kindergarten (1)</field>
+            <field name="code">KG1</field>
+            <field name="stage">kindergarten</field>
+            <field name="sequence">10</field>
+            <field name="school_id" ref="school_demo"/>
+        </record>
+        <record id="grade_level_kg2" model="school.grade.level">
+            <field name="name">Kindergarten (2)</field>
+            <field name="code">KG2</field>
+            <field name="stage">kindergarten</field>
+            <field name="sequence">20</field>
+            <field name="school_id" ref="school_demo"/>
+        </record>
+
+        <!-- Primary (6 years) -->
+        <record id="grade_level_p1" model="school.grade.level">
+            <field name="name">Primary 1</field>
+            <field name="code">P1</field>
+            <field name="stage">primary</field>
+            <field name="sequence">30</field>
+            <field name="school_id" ref="school_demo"/>
+        </record>
+        <record id="grade_level_p2" model="school.grade.level">
+            <field name="name">Primary 2</field>
+            <field name="code">P2</field>
+            <field name="stage">primary</field>
+            <field name="sequence">40</field>
+            <field name="school_id" ref="school_demo"/>
+        </record>
+        <record id="grade_level_p3" model="school.grade.level">
+            <field name="name">Primary 3</field>
+            <field name="code">P3</field>
+            <field name="stage">primary</field>
+            <field name="sequence">50</field>
+            <field name="school_id" ref="school_demo"/>
+        </record>
+        <record id="grade_level_p4" model="school.grade.level">
+            <field name="name">Primary 4</field>
+            <field name="code">P4</field>
+            <field name="stage">primary</field>
+            <field name="sequence">60</field>
+            <field name="school_id" ref="school_demo"/>
+        </record>
+        <record id="grade_level_p5" model="school.grade.level">
+            <field name="name">Primary 5</field>
+            <field name="code">P5</field>
+            <field name="stage">primary</field>
+            <field name="sequence">70</field>
+            <field name="school_id" ref="school_demo"/>
+        </record>
+        <record id="grade_level_p6" model="school.grade.level">
+            <field name="name">Primary 6</field>
+            <field name="code">P6</field>
+            <field name="stage">primary</field>
+            <field name="sequence">80</field>
+            <field name="school_id" ref="school_demo"/>
+        </record>
+
+        <!-- Secondary (3 years) -->
+        <record id="grade_level_s1" model="school.grade.level">
+            <field name="name">Secondary 1</field>
+            <field name="code">S1</field>
+            <field name="stage">secondary</field>
+            <field name="sequence">90</field>
+            <field name="school_id" ref="school_demo"/>
+        </record>
+        <record id="grade_level_s2" model="school.grade.level">
+            <field name="name">Secondary 2</field>
+            <field name="code">S2</field>
+            <field name="stage">secondary</field>
+            <field name="sequence">100</field>
+            <field name="school_id" ref="school_demo"/>
+        </record>
+        <record id="grade_level_s3" model="school.grade.level">
+            <field name="name">Secondary 3</field>
+            <field name="code">S3</field>
+            <field name="stage">secondary</field>
+            <field name="sequence">110</field>
+            <field name="school_id" ref="school_demo"/>
+        </record>
+    </data>
+</odoo>

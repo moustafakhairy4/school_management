@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_activity_tree" model="ir.ui.view">
+        <field name="name">school.activity.tree</field>
+        <field name="model">school.activity</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="kind" optional="show"/>
+                <field name="school_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="confirmed_count" string="Members"/>
+                <field name="capacity"/>
+                <field name="waitlist_count" optional="show"/>
+                <field name="fee_amount" invisible="is_free"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="is_free" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'open'" decoration-info="state == 'running'" decoration-muted="state in ('done', 'cancelled')"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_activity_kanban" model="ir.ui.view">
+        <field name="name">school.activity.kanban</field>
+        <field name="model">school.activity</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="category_id">
+                <field name="state"/>
+                <field name="capacity"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                            <div class="text-muted"><field name="school_id"/></div>
+                            <div><field name="date_start"/> → <field name="date_end"/></div>
+                            <div>
+                                <field name="confirmed_count"/>
+                                <t t-if="record.capacity.raw_value"> / <field name="capacity"/></t> members
+                                <span t-if="record.waitlist_count.raw_value" class="badge text-bg-warning ms-1">
+                                    <field name="waitlist_count"/> waiting
+                                </span>
+                            </div>
+                            <field name="state" widget="badge"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_school_activity_form" model="ir.ui.view">
+        <field name="name">school.activity.form</field>
+        <field name="model">school.activity</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open" type="object" string="Open Registration" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_generate_sessions" type="object" string="Generate Sessions" invisible="state in ('done', 'cancelled')"/>
+                    <button name="action_close_registration" type="object" string="Close Registration" invisible="state != 'open'"/>
+                    <button name="action_done" type="object" string="Finish Season" invisible="state != 'running'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('done', 'cancelled')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,open,running,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_registrations" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="confirmed_count" widget="statinfo" string="Members"/>
+                        </button>
+                        <button name="action_view_registrations" type="object" class="oe_stat_button" icon="fa-hourglass-half"
+                                invisible="not waitlist_count">
+                            <field name="waitlist_count" widget="statinfo" string="Waitlist"/>
+                        </button>
+                        <button name="action_view_sessions" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="session_count" widget="statinfo" string="Sessions"/>
+                        </button>
+                        <button name="action_view_events" type="object" class="oe_stat_button" icon="fa-trophy">
+                            <span class="o_stat_text">Competitions</span>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. U12 Football Team"/></h1>
+                    </div>
+                    <group>
+                        <group string="General">
+                            <field name="category_id"/>
+                            <field name="kind"/>
+                            <field name="school_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="academic_year_id"/>
+                            <field name="coach_ids" widget="many2many_tags"/>
+                            <field name="location"/>
+                        </group>
+                        <group string="Season &amp; Eligibility">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="registration_deadline"/>
+                            <field name="grade_level_ids" widget="many2many_tags"/>
+                            <field name="gender"/>
+                            <field name="capacity"/>
+                            <field name="seats_available" invisible="not capacity"/>
+                            <field name="requires_medical_clearance"/>
+                        </group>
+                        <group string="Fees">
+                            <field name="is_free"/>
+                            <field name="product_id" invisible="is_free" required="not is_free"/>
+                            <field name="fee_amount" invisible="is_free"/>
+                            <field name="currency_id" invisible="is_free"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Weekly Schedule" name="schedule">
+                            <field name="schedule_ids">
+                                <tree editable="bottom">
+                                    <field name="weekday"/>
+                                    <field name="hour_from" widget="float_time"/>
+                                    <field name="hour_to" widget="float_time"/>
+                                    <field name="location"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Members" name="members">
+                            <field name="registration_ids">
+                                <tree decoration-warning="state == 'waitlisted'" decoration-muted="state == 'cancelled'">
+                                    <field name="name"/>
+                                    <field name="student_id"/>
+                                    <field name="class_id"/>
+                                    <field name="parent_id"/>
+                                    <field name="medical_clearance"/>
+                                    <field name="sale_order_id" optional="show"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Consent" name="consent">
+                            <field name="consent_text" placeholder="Terms parents accept when registering (risks, pickup, photos...)"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_activity_search" model="ir.ui.view">
+        <field name="name">school.activity.search</field>
+        <field name="model">school.activity</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="coach_ids"/>
+                <filter string="Open for Registration" name="open" domain="[('state', '=', 'open')]"/>
+                <filter string="Sports" name="sports" domain="[('kind', '=', 'sport')]"/>
+                <filter string="Clubs &amp; Arts" name="clubs" domain="[('kind', 'in', ('club', 'arts', 'academic'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Category" name="group_category" context="{'group_by': 'category_id'}"/>
+                    <filter string="School" name="group_school" context="{'group_by': 'school_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_activity" model="ir.actions.act_window">
+        <field name="name">Activities &amp; Teams</field>
+        <field name="res_model">school.activity</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_school_activity_search"/>
+    </record>
+
+    <record id="view_school_activity_category_tree" model="ir.ui.view">
+        <field name="name">school.activity.category.tree</field>
+        <field name="model">school.activity.category</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="kind"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_school_activity_category" model="ir.actions.act_window">
+        <field name="name">Activity Categories</field>
+        <field name="res_model">school.activity.category</field>
+        <field name="view_mode">tree</field>
+    </record>
+</odoo>

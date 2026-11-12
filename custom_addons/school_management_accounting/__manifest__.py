@@ -1,0 +1,36 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'School Management Accounting',
+    'version': '17.0.2.1.0',
+    'summary': 'School fees via sales orders and payment terms, bus fees and fleet routes',
+    'category': 'Education',
+    'author': 'Paessler GmbH',
+    'license': 'LGPL-3',
+    'depends': [
+        'school_management',
+        'account',
+        'sale',
+        'fleet',
+        'mail',
+    ],
+    'data': [
+        'security/school_accounting_security.xml',
+        'security/ir.model.access.csv',
+        'data/ir_sequence_data.xml',
+        'data/school_fee_reminder_data.xml',
+        'data/ir_cron_data.xml',
+        'views/school_fee_structure_views.xml',
+        'views/school_fee_discount_views.xml',
+        'views/school_fee_views.xml',
+        'views/school_bus_route_views.xml',
+        'views/school_bus_application_views.xml',
+        'views/school_student_views.xml',
+        'views/school_fee_menus.xml',
+    ],
+    'demo': [
+        'demo/demo.xml',
+    ],
+    'post_init_hook': 'post_init_hook',
+    'installable': True,
+    'application': False,
+}

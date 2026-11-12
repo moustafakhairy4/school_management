@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="grade_scale_letter" model="school.grade.scale">
+        <field name="name">Letter Grades (A-F, GPA 4.0)</field>
+        <field name="sequence">10</field>
+        <field name="pass_percentage">50</field>
+    </record>
+    <record id="grade_scale_letter_a_plus" model="school.grade.scale.line">
+        <field name="scale_id" ref="grade_scale_letter"/>
+        <field name="name">A+</field>
+        <field name="min_percentage">95</field>
+        <field name="gpa_points">4.0</field>
+        <field name="description">Outstanding</field>
+    </record>
+    <record id="grade_scale_letter_a" model="school.grade.scale.line">
+        <field name="scale_id" ref="grade_scale_letter"/>
+        <field name="name">A</field>
+        <field name="min_percentage">90</field>
+        <field name="gpa_points">4.0</field>
+        <field name="description">Excellent</field>
+    </record>
+    <record id="grade_scale_letter_b" model="school.grade.scale.line">
+        <field name="scale_id" ref="grade_scale_letter"/>
+        <field name="name">B</field>
+        <field name="min_percentage">80</field>
+        <field name="gpa_points">3.0</field>
+        <field name="description">Very Good</field>
+    </record>
+    <record id="grade_scale_letter_c" model="school.grade.scale.line">
+        <field name="scale_id" ref="grade_scale_letter"/>
+        <field name="name">C</field>
+        <field name="min_percentage">65</field>
+        <field name="gpa_points">2.0</field>
+        <field name="description">Good</field>
+    </record>
+    <record id="grade_scale_letter_d" model="school.grade.scale.line">
+        <field name="scale_id" ref="grade_scale_letter"/>
+        <field name="name">D</field>
+        <field name="min_percentage">50</field>
+        <field name="gpa_points">1.0</field>
+        <field name="description">Pass</field>
+    </record>
+    <record id="grade_scale_letter_f" model="school.grade.scale.line">
+        <field name="scale_id" ref="grade_scale_letter"/>
+        <field name="name">F</field>
+        <field name="min_percentage">0</field>
+        <field name="gpa_points">0.0</field>
+        <field name="description">Fail</field>
+    </record>
+
+    <record id="behavior_category_participation" model="school.behavior.category">
+        <field name="name">Excellent participation</field>
+        <field name="note_type">positive</field>
+        <field name="default_points">2</field>
+    </record>
+    <record id="behavior_category_helping" model="school.behavior.category">
+        <field name="name">Helping others</field>
+        <field name="note_type">positive</field>
+        <field name="default_points">1</field>
+    </record>
+    <record id="behavior_category_late" model="school.behavior.category">
+        <field name="name">Late to class</field>
+        <field name="note_type">negative</field>
+        <field name="default_points">1</field>
+    </record>
+    <record id="behavior_category_disruption" model="school.behavior.category">
+        <field name="name">Disrupting the class</field>
+        <field name="note_type">negative</field>
+        <field name="default_points">2</field>
+    </record>
+    <record id="behavior_category_no_homework" model="school.behavior.category">
+        <field name="name">Missing homework</field>
+        <field name="note_type">negative</field>
+        <field name="default_points">1</field>
+    </record>
+</odoo>

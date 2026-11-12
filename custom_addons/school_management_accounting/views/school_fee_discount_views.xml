@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_fee_discount_tree" model="ir.ui.view">
+        <field name="name">school.fee.discount.tree</field>
+        <field name="model">school.fee.discount</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="discount_type"/>
+                <field name="school_id" optional="show"/>
+                <field name="compute_mode"/>
+                <field name="percentage" invisible="compute_mode != 'percentage'"/>
+                <field name="fixed_amount" invisible="compute_mode != 'fixed'"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="sibling_position" optional="show"/>
+                <field name="date_start" optional="hide"/>
+                <field name="date_end" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_fee_discount_form" model="ir.ui.view">
+        <field name="name">school.fee.discount.form</field>
+        <field name="model">school.fee.discount</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Second child -10%"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="discount_type"/>
+                            <field name="sibling_position" invisible="discount_type != 'sibling'"/>
+                            <field name="school_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="compute_mode" widget="radio"/>
+                            <field name="percentage" invisible="compute_mode != 'percentage'"/>
+                            <field name="fixed_amount" invisible="compute_mode != 'fixed'"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                    <group string="Applies to">
+                        <field name="fee_type_tuition"/>
+                        <field name="fee_type_bus"/>
+                        <field name="fee_type_other"/>
+                    </group>
+                    <notebook invisible="discount_type == 'sibling'">
+                        <page string="Beneficiaries" name="beneficiaries">
+                            <field name="student_ids">
+                                <tree>
+                                    <field name="student_code"/>
+                                    <field name="name"/>
+                                    <field name="school_id"/>
+                                    <field name="grade_level_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_fee_discount" model="ir.actions.act_window">
+        <field name="name">Fee Discounts</field>
+        <field name="res_model">school.fee.discount</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a discount rule</p>
+            <p>Sibling rules apply automatically to the second (or later) enrolled child of a family.
+               Staff-child and scholarship rules apply to the students listed on the rule.</p>
+        </field>
+    </record>
+
+    <record id="view_school_fee_billing_wizard_form" model="ir.ui.view">
+        <field name="name">school.fee.billing.wizard.form</field>
+        <field name="model">school.fee.billing.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Fee Billing">
+                <group>
+                    <group>
+                        <field name="school_id"/>
+                        <field name="grade_level_ids" widget="many2many_tags"/>
+                        <field name="fee_structure_ids" widget="many2many_tags"/>
+                    </group>
+                    <group>
+                        <field name="create_orders"/>
+                        <field name="create_invoices"/>
+                        <field name="student_count"/>
+                        <field name="fee_count"/>
+                    </group>
+                </group>
+                <p class="text-muted">
+                    Students who already have an active fee for a structure are skipped.
+                    Structures limited to a grade only bill students of that grade.
+                    Discount rules are applied to every generated fee.
+                </p>
+                <footer>
+                    <button name="action_generate" type="object" string="Generate Fees" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_fee_billing_wizard" model="ir.actions.act_window">
+        <field name="name">Bulk Fee Billing</field>
+        <field name="res_model">school.fee.billing.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

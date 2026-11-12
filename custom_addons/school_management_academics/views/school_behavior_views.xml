@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_behavior_note_tree" model="ir.ui.view">
+        <field name="name">school.behavior.note.tree</field>
+        <field name="model">school.behavior.note</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="note_type == 'positive'" decoration-danger="note_type == 'negative'">
+                <field name="date"/>
+                <field name="student_id"/>
+                <field name="class_id"/>
+                <field name="category_id"/>
+                <field name="note_type"/>
+                <field name="points" sum="Total"/>
+                <field name="teacher_id" optional="show"/>
+                <field name="parents_notified" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_behavior_note_form" model="ir.ui.view">
+        <field name="name">school.behavior.note.form</field>
+        <field name="model">school.behavior.note</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_escalate_to_case" type="object" string="Open Disciplinary Case"
+                            invisible="note_type != 'negative'"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id"/>
+                            <field name="class_id"/>
+                            <field name="school_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="academic_year_id"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="category_id"/>
+                            <field name="note_type"/>
+                            <field name="points"/>
+                            <field name="teacher_id"/>
+                            <field name="notify_parents"/>
+                            <field name="parents_notified"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="What happened?"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_behavior_note_search" model="ir.ui.view">
+        <field name="name">school.behavior.note.search</field>
+        <field name="model">school.behavior.note</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="class_id"/>
+                <field name="category_id"/>
+                <filter string="Positive" name="positive" domain="[('note_type', '=', 'positive')]"/>
+                <filter string="Negative" name="negative" domain="[('note_type', '=', 'negative')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Student" name="group_student" context="{'group_by': 'student_id'}"/>
+                    <filter string="Class" name="group_class" context="{'group_by': 'class_id'}"/>
+                    <filter string="Category" name="group_category" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_behavior_note" model="ir.actions.act_window">
+        <field name="name">Behavior Notes</field>
+        <field name="res_model">school.behavior.note</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="search_view_id" ref="view_school_behavior_note_search"/>
+    </record>
+</odoo>

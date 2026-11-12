@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_student_form_bus" model="ir.ui.view">
+        <field name="name">school.student.form.bus</field>
+        <field name="model">school.student</field>
+        <field name="inherit_id" ref="school_management.view_school_student_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_apply_bus_route" type="object"
+                        string="Apply for Bus"
+                        class="btn-secondary"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_bus_applications" type="object"
+                        class="oe_stat_button" icon="fa-bus"
+                        invisible="bus_application_count == 0">
+                    <field name="bus_application_count" widget="statinfo" string="Bus Apps"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Fees" name="fees" groups="school_management_accounting.group_school_accounting">
+                    <group>
+                        <group>
+                            <field name="fee_balance"/>
+                            <field name="fee_currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="fee_discount_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <field name="fee_ids" readonly="1">
+                        <tree>
+                            <field name="name"/>
+                            <field name="fee_structure_id"/>
+                            <field name="amount_total"/>
+                            <field name="discount_amount" optional="show"/>
+                            <field name="amount_residual"/>
+                            <field name="date_due"/>
+                            <field name="state"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

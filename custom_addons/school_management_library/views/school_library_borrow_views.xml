@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_library_borrow_tree" model="ir.ui.view">
+        <field name="name">school.library.borrow.tree</field>
+        <field name="model">school.library.borrow</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="state == 'overdue'"
+                  decoration-muted="state in ('returned', 'cancelled')">
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="book_id"/>
+                <field name="copy_id"/>
+                <field name="borrow_date"/>
+                <field name="due_date"/>
+                <field name="return_date"/>
+                <field name="school_id"/>
+                <field name="fine_amount" optional="hide"/>
+                <field name="fine_state" optional="hide"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_library_borrow_form" model="ir.ui.view">
+        <field name="name">school.library.borrow.form</field>
+        <field name="model">school.library.borrow</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm_borrow" type="object" string="Confirm Borrow"
+                            invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_return" type="object" string="Return"
+                            invisible="state not in ('borrowed', 'overdue', 'lost')"
+                            class="btn-primary"/>
+                    <button name="action_mark_lost" type="object" string="Mark Lost"
+                            invisible="state not in ('draft', 'borrowed', 'overdue')"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('returned', 'cancelled', 'lost')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'cancelled'"/>
+                    <button name="action_mark_fine_paid" type="object" string="Fine Paid"
+                            invisible="fine_state != 'due'"/>
+                    <button name="action_waive_fine" type="object" string="Waive Fine"
+                            invisible="fine_state != 'due'"
+                            groups="school_management.group_school_manager"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,borrowed,overdue,returned"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="school_id" options="{'no_create': True}"/>
+                            <field name="student_id"/>
+                            <field name="book_id"/>
+                            <field name="copy_id"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="borrow_date"/>
+                            <field name="due_date"/>
+                            <field name="return_date" readonly="1"
+                                      invisible="not return_date"/>
+                            <field name="librarian_id"/>
+                            <field name="days_overdue" invisible="not is_overdue"/>
+                            <field name="is_overdue" invisible="1"/>
+                            <field name="fine_amount" invisible="fine_state == 'none'"/>
+                            <field name="fine_state" invisible="fine_state == 'none'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes" placeholder="Notes..."/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_library_borrow_search" model="ir.ui.view">
+        <field name="name">school.library.borrow.search</field>
+        <field name="model">school.library.borrow</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="book_id"/>
+                <field name="copy_id"/>
+                <filter string="Borrowed" name="borrowed" domain="[('state', '=', 'borrowed')]"/>
+                <filter string="Overdue" name="overdue" domain="[('state', '=', 'overdue')]"/>
+                <filter string="Returned" name="returned" domain="[('state', '=', 'returned')]"/>
+                <group>
+                    <filter string="Student" name="group_student" context="{'group_by': 'student_id'}"/>
+                    <filter string="Book" name="group_book" context="{'group_by': 'book_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_library_borrow" model="ir.actions.act_window">
+        <field name="name">Borrows</field>
+        <field name="res_model">school.library.borrow</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_school_library_borrow_search"/>
+        <field name="context">{'search_default_borrowed': 1}</field>
+    </record>
+
+    <record id="action_school_library_borrow_overdue" model="ir.actions.act_window">
+        <field name="name">Overdue Borrows</field>
+        <field name="res_model">school.library.borrow</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', '=', 'overdue')]</field>
+    </record>
+</odoo>

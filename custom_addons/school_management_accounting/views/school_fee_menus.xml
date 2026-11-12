@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_school_accounting"
+              name="Fees &amp; Accounting"
+              parent="school_management.menu_school_root"
+              sequence="20"/>
+
+    <menuitem id="menu_school_fee"
+              name="Student Fees"
+              parent="menu_school_accounting"
+              action="action_school_fee"
+              sequence="10"/>
+
+    <menuitem id="menu_school_fee_structure"
+              name="Fee Structures"
+              parent="menu_school_accounting"
+              action="action_school_fee_structure"
+              sequence="20"/>
+
+    <menuitem id="menu_school_fee_billing"
+              name="Bulk Fee Billing"
+              parent="menu_school_accounting"
+              action="action_school_fee_billing_wizard"
+              sequence="15"/>
+
+    <menuitem id="menu_school_fee_discount"
+              name="Fee Discounts"
+              parent="menu_school_accounting"
+              action="action_school_fee_discount"
+              sequence="25"/>
+
+    <menuitem id="menu_school_bus_route"
+              name="Bus Routes"
+              parent="menu_school_accounting"
+              action="action_school_bus_route"
+              sequence="30"/>
+
+    <menuitem id="menu_school_bus_application"
+              name="Bus Applications"
+              parent="menu_school_accounting"
+              action="action_school_bus_application"
+              sequence="40"/>
+</odoo>

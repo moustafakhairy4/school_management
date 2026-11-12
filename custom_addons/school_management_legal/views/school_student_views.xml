@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_student_form_legal" model="ir.ui.view">
+        <field name="name">school.student.form.legal</field>
+        <field name="model">school.student</field>
+        <field name="inherit_id" ref="school_management.view_school_student_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_legal_case" type="object"
+                        string="Create Legal Case"
+                        class="btn-secondary"
+                        groups="school_management_legal.group_school_legal"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_legal_cases" type="object"
+                        class="oe_stat_button" icon="fa-gavel"
+                        groups="school_management_legal.group_school_legal">
+                    <field name="legal_case_count" widget="statinfo" string="Legal Cases"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

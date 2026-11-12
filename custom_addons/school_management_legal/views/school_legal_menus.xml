@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Attach Legal under Parents & Legal home app -->
+    <menuitem id="menu_school_legal"
+              name="Legal Affairs"
+              parent="school_management.menu_school_parents_legal_root"
+              sequence="30"
+              groups="school_management_legal.group_school_legal"/>
+
+    <menuitem id="menu_school_legal_case"
+              name="Legal Cases"
+              parent="menu_school_legal"
+              action="action_school_legal_case"
+              sequence="10"/>
+
+    <menuitem id="menu_school_legal_case_type"
+              name="Case Types"
+              parent="menu_school_legal"
+              action="action_school_legal_case_type"
+              sequence="20"/>
+
+    <menuitem id="menu_school_legal_config_case_type"
+              name="Case Types"
+              parent="school_management.menu_school_parents_legal_configuration"
+              action="action_school_legal_case_type"
+              sequence="20"
+              groups="school_management_legal.group_school_legal"/>
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_clinic_visit" model="mail.template">
+        <field name="name">School: Clinic Visit Notice</field>
+        <field name="model_id" ref="model_school_doctor_visit"/>
+        <field name="subject">{{ object.student_id.name }} visited the school clinic</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ ','.join(str(p.id) for p in object.student_id.get_parents_with_email()) }}</field>
+        <field name="body_html" type="html">
+<div>
+    <p>Dear parent,</p>
+    <p>
+        <t t-out="object.student_id.name"/> visited the school clinic on
+        <t t-out="format_datetime(object.visit_date, dt_format='medium')"/>.
+    </p>
+    <p><strong>Reason:</strong> <t t-out="object.reason"/></p>
+    <p t-if="object.temperature"><strong>Temperature:</strong> <t t-out="object.temperature"/> °C</p>
+    <p>
+        <strong>Outcome:</strong>
+        <t t-if="object.outcome == 'back_to_class'">returned to class.</t>
+        <t t-elif="object.outcome == 'observation'">kept under observation in the clinic.</t>
+        <t t-elif="object.outcome == 'sent_home'">sent home. Please arrange pickup if not done already.</t>
+        <t t-elif="object.outcome == 'hospital'">referred to hospital. The school will contact you by phone.</t>
+    </p>
+    <p t-if="object.treatment_notes"><strong>Notes:</strong> <t t-out="object.treatment_notes"/></p>
+    <p>Kind regards,<br/><t t-out="object.school_id.name or ''"/> clinic</p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

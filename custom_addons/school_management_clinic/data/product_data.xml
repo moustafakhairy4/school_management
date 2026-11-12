@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="product_school_medical_bandage" model="product.product">
+        <field name="name">School Medical Bandage</field>
+        <field name="type">consu</field>
+        <field name="list_price">2.0</field>
+        <field name="is_school_medical_supply">True</field>
+    </record>
+
+    <record id="product_school_medical_antiseptic" model="product.product">
+        <field name="name">School Antiseptic</field>
+        <field name="type">consu</field>
+        <field name="list_price">5.0</field>
+        <field name="is_school_medical_supply">True</field>
+    </record>
+
+    <record id="product_school_medical_paracetamol" model="product.product">
+        <field name="name">School Paracetamol</field>
+        <field name="type">product</field>
+        <field name="list_price">3.0</field>
+        <field name="is_school_medical_supply">True</field>
+    </record>
+</odoo>

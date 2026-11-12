@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_school_accounting" model="res.groups">
+        <field name="name">Fees / Bus</field>
+        <field name="category_id" ref="school_management.module_category_school"/>
+        <field name="implied_ids" eval="[(4, ref('school_management.group_school_user'))]"/>
+    </record>
+
+    <record id="school_management.group_school_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_school_accounting'))]"/>
+    </record>
+
+    <record id="school_fee_structure_company_rule" model="ir.rule">
+        <field name="name">Fee Structure: multi-company</field>
+        <field name="model_id" ref="model_school_fee_structure"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_fee_company_rule" model="ir.rule">
+        <field name="name">Fee: multi-company</field>
+        <field name="model_id" ref="model_school_fee"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_bus_route_company_rule" model="ir.rule">
+        <field name="name">Bus Route: multi-company</field>
+        <field name="model_id" ref="model_school_bus_route"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_bus_stop_company_rule" model="ir.rule">
+        <field name="name">Bus Stop: multi-company</field>
+        <field name="model_id" ref="model_school_bus_stop"/>
+        <field name="domain_force">['|', ('route_id.company_id', '=', False), ('route_id.company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_bus_application_company_rule" model="ir.rule">
+        <field name="name">Bus Application: multi-company</field>
+        <field name="model_id" ref="model_school_bus_application"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+</odoo>

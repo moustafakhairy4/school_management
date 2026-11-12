@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_parent_request_tree" model="ir.ui.view">
+        <field name="name">school.parent.request.tree</field>
+        <field name="model">school.parent.request</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="request_type"/>
+                <field name="subject"/>
+                <field name="parent_id"/>
+                <field name="student_id"/>
+                <field name="school_id"/>
+                <field name="date_from" optional="show"/>
+                <field name="date_to" optional="show"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_parent_request_form" model="ir.ui.view">
+        <field name="name">school.parent.request.form</field>
+        <field name="model">school.parent.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit"
+                            invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_in_progress" type="object" string="Set In Progress"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_answer" type="object" string="Mark Answered"
+                            invisible="state not in ('submitted', 'in_progress')" class="btn-primary"/>
+                    <button name="action_approve" type="object" string="Approve"
+                            invisible="state not in ('submitted', 'in_progress', 'answered')"
+                            class="btn-primary"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state not in ('submitted', 'in_progress', 'answered')"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('approved', 'rejected', 'cancelled')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,in_progress,answered,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="parent_id"/>
+                            <field name="student_id"/>
+                            <field name="school_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="request_type"/>
+                            <field name="subject"/>
+                        </group>
+                        <group>
+                            <field name="date_from"
+                                      invisible="request_type not in ('sick_leave', 'absence')"
+                                      required="request_type in ('sick_leave', 'absence')"/>
+                            <field name="date_to"
+                                      invisible="request_type not in ('sick_leave', 'absence')"
+                                      required="request_type in ('sick_leave', 'absence')"/>
+                            <field name="responsible_id"/>
+                            <field name="user_id"/>
+                            <field name="response_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Request Details">
+                        <field name="description" nolabel="1" placeholder="Describe the request..."/>
+                    </group>
+                    <group string="School Response">
+                        <field name="response" nolabel="1" placeholder="Reply to the parent..."/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_parent_request_search" model="ir.ui.view">
+        <field name="name">school.parent.request.search</field>
+        <field name="model">school.parent.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="parent_id"/>
+                <field name="student_id"/>
+                <field name="school_id"/>
+                <filter string="Submitted" name="submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter string="In Progress" name="in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter string="Sick Leave" name="sick_leave" domain="[('request_type', '=', 'sick_leave')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Type" name="group_type" context="{'group_by': 'request_type'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="School" name="group_school" context="{'group_by': 'school_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_parent_request" model="ir.actions.act_window">
+        <field name="name">Parent Requests</field>
+        <field name="res_model">school.parent.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_school_parent_request_search"/>
+        <field name="context">{'search_default_submitted': 1}</field>
+    </record>
+</odoo>

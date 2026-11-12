@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="email_template_parent_bulk_event" model="mail.template">
+        <field name="name">School: Bulk Parent Event</field>
+        <field name="model_id" ref="model_school_parent_event_wizard"/>
+        <field name="subject">{{ object.subject }}</field>
+        <field name="email_from">{{ (object.school_id.email or object.env.company.email or user.email_formatted) }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+            <div>
+                <t t-out="object.body"/>
+            </div>
+        </field>
+    </record>
+</odoo>

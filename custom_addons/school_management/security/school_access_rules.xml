@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Per-school isolation: when a user has "Restricted to Schools" set,
+        school users only see records of those schools.
+    -->
+    <record id="school_school_user_school_rule" model="ir.rule">
+        <field name="name">School: restricted schools</field>
+        <field name="model_id" ref="model_school_school"/>
+        <field name="domain_force">[(1, '=', 1)] if not user.school_ids else [('id', 'in', user.school_ids.ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="school_academic_year_user_school_rule" model="ir.rule">
+        <field name="name">Academic Year: restricted schools</field>
+        <field name="model_id" ref="model_school_academic_year"/>
+        <field name="domain_force">[(1, '=', 1)] if not user.school_ids else [('school_id', 'in', user.school_ids.ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="school_grade_level_user_school_rule" model="ir.rule">
+        <field name="name">Grade Level: restricted schools</field>
+        <field name="model_id" ref="model_school_grade_level"/>
+        <field name="domain_force">[(1, '=', 1)] if not user.school_ids else [('school_id', 'in', user.school_ids.ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="school_subject_user_school_rule" model="ir.rule">
+        <field name="name">Subject: restricted schools</field>
+        <field name="model_id" ref="model_school_subject"/>
+        <field name="domain_force">[(1, '=', 1)] if not user.school_ids else ['|', ('school_id', '=', False), ('school_id', 'in', user.school_ids.ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="school_teacher_user_school_rule" model="ir.rule">
+        <field name="name">Teacher: restricted schools</field>
+        <field name="model_id" ref="model_school_teacher"/>
+        <field name="domain_force">[(1, '=', 1)] if not user.school_ids else [('school_id', 'in', user.school_ids.ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="school_class_user_school_rule" model="ir.rule">
+        <field name="name">Class: restricted schools</field>
+        <field name="model_id" ref="model_school_class"/>
+        <field name="domain_force">[(1, '=', 1)] if not user.school_ids else [('school_id', 'in', user.school_ids.ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="school_student_user_school_rule" model="ir.rule">
+        <field name="name">Student: restricted schools</field>
+        <field name="model_id" ref="model_school_student"/>
+        <field name="domain_force">[(1, '=', 1)] if not user.school_ids else [('school_id', 'in', user.school_ids.ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="school_exam_user_school_rule" model="ir.rule">
+        <field name="name">Exam: restricted schools</field>
+        <field name="model_id" ref="model_school_exam"/>
+        <field name="domain_force">[(1, '=', 1)] if not user.school_ids else [('school_id', 'in', user.school_ids.ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="school_attendance_sheet_user_school_rule" model="ir.rule">
+        <field name="name">Attendance Sheet: restricted schools</field>
+        <field name="model_id" ref="model_school_attendance_sheet"/>
+        <field name="domain_force">[(1, '=', 1)] if not user.school_ids else [('school_id', 'in', user.school_ids.ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="school_timetable_user_school_rule" model="ir.rule">
+        <field name="name">Timetable: restricted schools</field>
+        <field name="model_id" ref="model_school_timetable"/>
+        <field name="domain_force">[(1, '=', 1)] if not user.school_ids else [('school_id', 'in', user.school_ids.ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="school_parent_request_user_school_rule" model="ir.rule">
+        <field name="name">Parent Request: restricted schools</field>
+        <field name="model_id" ref="model_school_parent_request"/>
+        <field name="domain_force">[(1, '=', 1)] if not user.school_ids else [('school_id', 'in', user.school_ids.ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <!-- Teachers may only edit exams and attendance of classes they teach. -->
+    <record id="school_exam_teacher_own_rule" model="ir.rule">
+        <field name="name">Exam: teachers edit their own classes</field>
+        <field name="model_id" ref="model_school_exam"/>
+        <field name="domain_force">['|', '|', ('teacher_id.user_id', '=', user.id), ('class_id.homeroom_teacher_id.user_id', '=', user.id), ('class_id.teaching_assignment_ids.teacher_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_school_teacher'))]"/>
+        <field name="perm_read" eval="False"/>
+    </record>
+    <record id="school_exam_manager_all_rule" model="ir.rule">
+        <field name="name">Exam: managers edit all</field>
+        <field name="model_id" ref="model_school_exam"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_school_manager'))]"/>
+        <field name="perm_read" eval="False"/>
+    </record>
+
+    <record id="school_attendance_sheet_teacher_own_rule" model="ir.rule">
+        <field name="name">Attendance Sheet: teachers edit their own classes</field>
+        <field name="model_id" ref="model_school_attendance_sheet"/>
+        <field name="domain_force">['|', '|', ('teacher_id.user_id', '=', user.id), ('class_id.homeroom_teacher_id.user_id', '=', user.id), ('class_id.teaching_assignment_ids.teacher_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_school_teacher'))]"/>
+        <field name="perm_read" eval="False"/>
+    </record>
+    <record id="school_attendance_sheet_manager_all_rule" model="ir.rule">
+        <field name="name">Attendance Sheet: managers edit all</field>
+        <field name="model_id" ref="model_school_attendance_sheet"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_school_manager'))]"/>
+        <field name="perm_read" eval="False"/>
+    </record>
+</odoo>

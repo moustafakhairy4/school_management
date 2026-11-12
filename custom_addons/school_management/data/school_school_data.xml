@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="school_demo" model="school.school">
+            <field name="name">Demo School</field>
+            <field name="code">DEMO</field>
+            <field name="email">school@example.com</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_academic_year_tree" model="ir.ui.view">
+        <field name="name">school.academic.year.tree</field>
+        <field name="model">school.academic.year</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="school_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="state"
+                         decoration-info="state == 'draft'"
+                         decoration-primary="state == 'approved'"
+                         decoration-success="state == 'running'"
+                         decoration-muted="state == 'expired'"
+                         decoration-danger="state == 'cancel'"
+                         widget="badge"/>
+                <field name="current"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_academic_year_form" model="ir.ui.view">
+        <field name="name">school.academic.year.form</field>
+        <field name="model">school.academic.year</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_start" type="object" string="Start"
+                            class="btn-primary" invisible="state != 'approved'"/>
+                    <button name="action_expire" type="object" string="Mark Expired"
+                            invisible="state != 'running'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('expired', 'cancel')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state not in ('cancel', 'approved')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,approved,running,expired"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. 2026/2027"
+                                    readonly="state in ('running', 'expired', 'cancel')"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="school_id" readonly="state in ('running', 'expired', 'cancel')"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="date_start" readonly="state in ('running', 'expired', 'cancel')"/>
+                            <field name="date_end" readonly="state in ('expired', 'cancel')"/>
+                        </group>
+                        <group>
+                            <field name="current" readonly="state == 'cancel'"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Grade Fees" name="grade_fees">
+                            <field name="grade_fee_ids" readonly="state in ('expired', 'cancel')">
+                                <tree create="false" delete="false">
+                                    <field name="grade_sequence" column_invisible="1"/>
+                                    <field name="grade_level_id" readonly="1"/>
+                                    <field name="max_applicants"/>
+                                    <field name="payment_term_id" optional="show"/>
+                                    <field name="amount_fee_total" sum="Fees Total"/>
+                                    <field name="amount_optional" sum="Optional Services"/>
+                                    <field name="amount_untaxed" optional="hide"/>
+                                    <field name="amount_tax" optional="hide"/>
+                                    <field name="amount_total" sum="Grade Total"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="notes" optional="hide"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <field name="school_id" invisible="1"/>
+                                        <field name="company_id" invisible="1"/>
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="grade_level_id" readonly="1"/>
+                                        <field name="max_applicants"
+                                                  placeholder="0 = unlimited"/>
+                                        <field name="payment_term_id"
+                                                  options="{'no_create': True}"
+                                                  placeholder="e.g. 30% now, 35% in 90 days, 35% in 180 days"/>
+                                    </group>
+                                    <notebook>
+                                        <page string="Fees for this grade" name="grade_fees">
+                                            <field name="fee_line_ids">
+                                                <tree editable="bottom">
+                                                    <field name="sequence" widget="handle"/>
+                                                    <field name="product_id"
+                                                              context="{
+                                                                  'default_is_school_admission_fee': True,
+                                                                  'default_type': 'service',
+                                                                  'default_sale_ok': True,
+                                                              }"/>
+                                                    <field name="name"/>
+                                                    <field name="tax_ids" widget="many2many_tags"
+                                                              options="{'no_create': True}"
+                                                              context="{'search_view_ref': 'account.account_tax_view_search'}"
+                                                              domain="[('type_tax_use', '=', 'sale'), ('company_id', 'parent_of', parent.company_id)]"/>
+                                                    <field name="amount"/>
+                                                    <field name="amount_tax" optional="show"/>
+                                                    <field name="price_total" optional="show"/>
+                                                    <field name="currency_id" column_invisible="1"/>
+                                                    <field name="company_id" column_invisible="1"/>
+                                                    <field name="notes" optional="hide"/>
+                                                </tree>
+                                            </field>
+                                        </page>
+                                        <page string="Optional Services" name="optional_services">
+                                            <field name="optional_service_ids">
+                                                <tree editable="bottom">
+                                                    <field name="sequence" widget="handle"/>
+                                                    <field name="product_id"
+                                                              context="{
+                                                                  'default_is_school_admission_fee': True,
+                                                                  'default_type': 'service',
+                                                                  'default_sale_ok': True,
+                                                              }"/>
+                                                    <field name="name"/>
+                                                    <field name="billing_period"/>
+                                                    <field name="amount" sum="Total"/>
+                                                    <field name="currency_id" column_invisible="1"/>
+                                                    <field name="company_id" column_invisible="1"/>
+                                                    <field name="notes" optional="hide"/>
+                                                </tree>
+                                            </field>
+                                            <p class="text-muted">
+                                                Optional services (bus, sport, etc.) for this grade can be selected later per student.
+                                            </p>
+                                        </page>
+                                    </notebook>
+                                    <group name="note_group" col="6" class="mt-2 mt-md-0">
+                                        <group colspan="4">
+                                            <field name="notes" colspan="2" nolabel="1"
+                                                     placeholder="Terms and conditions..."/>
+                                        </group>
+                                        <group class="oe_subtotal_footer" colspan="2" name="grade_fee_total">
+                                            <field name="amount_untaxed"/>
+                                            <field name="amount_tax"/>
+                                            <field name="amount_total" class="oe_subtotal_footer_separator"/>
+                                            <field name="amount_optional"/>
+                                        </group>
+                                        <div class="clearfix"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_academic_year_search" model="ir.ui.view">
+        <field name="name">school.academic.year.search</field>
+        <field name="model">school.academic.year</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="school_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Running" name="running" domain="[('state', '=', 'running')]"/>
+                <filter string="Expired" name="expired" domain="[('state', '=', 'expired')]"/>
+                <filter string="Cancelled" name="cancel" domain="[('state', '=', 'cancel')]"/>
+                <filter string="Current" name="current" domain="[('current', '=', True)]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="School" name="group_school" context="{'group_by': 'school_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_academic_year" model="ir.actions.act_window">
+        <field name="name">Academic Years</field>
+        <field name="res_model">school.academic.year</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_school_academic_year_search"/>
+        <field name="context">{}</field>
+    </record>
+</odoo>

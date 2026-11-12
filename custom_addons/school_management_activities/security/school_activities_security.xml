@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_school_activities" model="res.groups">
+        <field name="name">Activities / Sports Coordinator</field>
+        <field name="category_id" ref="school_management.module_category_school"/>
+        <field name="implied_ids" eval="[(4, ref('school_management.group_school_user'))]"/>
+    </record>
+
+    <record id="school_management.group_school_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_school_activities'))]"/>
+    </record>
+
+    <record id="school_activity_company_rule" model="ir.rule">
+        <field name="name">Activity: multi-company</field>
+        <field name="model_id" ref="model_school_activity"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_activity_registration_company_rule" model="ir.rule">
+        <field name="name">Activity Registration: multi-company</field>
+        <field name="model_id" ref="model_school_activity_registration"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_activity_session_company_rule" model="ir.rule">
+        <field name="name">Activity Session: multi-company</field>
+        <field name="model_id" ref="model_school_activity_session"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_activity_event_company_rule" model="ir.rule">
+        <field name="name">Activity Event: multi-company</field>
+        <field name="model_id" ref="model_school_activity_event"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+</odoo>

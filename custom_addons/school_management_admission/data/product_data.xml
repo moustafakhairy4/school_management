@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_school_admission" model="ir.sequence">
+            <field name="name">School Admission</field>
+            <field name="code">school.admission</field>
+            <field name="prefix">ADM/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_school_student_serial" model="ir.sequence">
+            <field name="name">School Student Serial</field>
+            <field name="code">school.student.serial</field>
+            <field name="prefix">STU/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="product_school_admission_fee" model="product.product">
+            <field name="name">School Admission Fee</field>
+            <field name="type">service</field>
+            <field name="list_price">500.0</field>
+            <field name="invoice_policy">order</field>
+            <field name="is_school_admission_fee">True</field>
+        </record>
+    </data>
+    <data noupdate="0">
+        <record id="product_school_admission_fee" model="product.product">
+            <field name="type">service</field>
+            <field name="invoice_policy">order</field>
+        </record>
+    </data>
+</odoo>

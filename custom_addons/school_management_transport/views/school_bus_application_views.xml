@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_bus_application_form_transport" model="ir.ui.view">
+        <field name="name">school.bus.application.form.transport</field>
+        <field name="model">school.bus.application</field>
+        <field name="inherit_id" ref="school_management_accounting.view_school_bus_application_form"/>
+        <field name="arch" type="xml">
+            <field name="stop_id" position="after">
+                <field name="dropoff_stop_id"/>
+                <field name="uses_morning"/>
+                <field name="uses_afternoon"/>
+            </field>
+        </field>
+    </record>
+</odoo>

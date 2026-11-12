@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_activity_registration_tree" model="ir.ui.view">
+        <field name="name">school.activity.registration.tree</field>
+        <field name="model">school.activity.registration</field>
+        <field name="arch" type="xml">
+            <tree decoration-warning="state == 'waitlisted'" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="activity_id"/>
+                <field name="student_id"/>
+                <field name="class_id"/>
+                <field name="parent_id" optional="show"/>
+                <field name="medical_clearance" optional="show"/>
+                <field name="waitlist_date" optional="hide"/>
+                <field name="sale_order_id" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'confirmed'" decoration-warning="state == 'waitlisted'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_activity_registration_form" model="ir.ui.view">
+        <field name="name">school.activity.registration.form</field>
+        <field name="model">school.activity.registration</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="state not in ('draft', 'waitlisted')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_order" type="object" class="oe_stat_button" icon="fa-dollar"
+                                invisible="not sale_order_id">
+                            <span class="o_stat_text">Fee Order</span>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="activity_id" readonly="state != 'draft'"/>
+                            <field name="school_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="student_id" readonly="state != 'draft'"/>
+                            <field name="class_id"/>
+                            <field name="parent_id"/>
+                        </group>
+                        <group>
+                            <field name="consent_accepted"/>
+                            <field name="consent_date"/>
+                            <field name="medical_clearance"/>
+                            <field name="medical_notes"/>
+                            <field name="waitlist_date" invisible="state != 'waitlisted'"/>
+                            <field name="is_free" invisible="1"/>
+                            <field name="fee_amount" invisible="is_free"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="sale_order_id" readonly="1" invisible="not sale_order_id"/>
+                            <field name="attendance_rate" widget="percentage" invisible="state != 'confirmed'"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_activity_registration_search" model="ir.ui.view">
+        <field name="name">school.activity.registration.search</field>
+        <field name="model">school.activity.registration</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="activity_id"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Waitlist" name="waitlisted" domain="[('state', '=', 'waitlisted')]"/>
+                <filter string="Missing Medical Clearance" name="no_clearance"
+                        domain="[('activity_id.requires_medical_clearance', '=', True), ('medical_clearance', '=', False), ('state', '!=', 'cancelled')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Activity" name="group_activity" context="{'group_by': 'activity_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_activity_registration" model="ir.actions.act_window">
+        <field name="name">Registrations</field>
+        <field name="res_model">school.activity.registration</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="search_view_id" ref="view_school_activity_registration_search"/>
+    </record>
+</odoo>

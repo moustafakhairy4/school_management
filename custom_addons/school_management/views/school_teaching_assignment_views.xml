@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_teaching_assignment_tree" model="ir.ui.view">
+        <field name="name">school.teaching.assignment.tree</field>
+        <field name="model">school.teaching.assignment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="class_id"/>
+                <field name="subject_id"/>
+                <field name="teacher_id"/>
+                <field name="school_id"/>
+                <field name="academic_year_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_teaching_assignment_form" model="ir.ui.view">
+        <field name="name">school.teaching.assignment.form</field>
+        <field name="model">school.teaching.assignment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="school_id"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="class_id"/>
+                        <field name="subject_id"/>
+                        <field name="teacher_id"/>
+                        <field name="academic_year_id"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_teaching_assignment" model="ir.actions.act_window">
+        <field name="name">Teaching Assignments</field>
+        <field name="res_model">school.teaching.assignment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

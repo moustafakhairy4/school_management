@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_student_form_academics" model="ir.ui.view">
+        <field name="name">school.student.form.academics</field>
+        <field name="model">school.student</field>
+        <field name="inherit_id" ref="school_management.view_school_student_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_report_cards" type="object" class="oe_stat_button" icon="fa-graduation-cap">
+                    <field name="report_card_count" widget="statinfo" string="Report Cards"/>
+                </button>
+                <button name="%(action_school_behavior_note)d" type="action" class="oe_stat_button" icon="fa-star-half-o"
+                        context="{'search_default_student_id': id, 'default_student_id': id}">
+                    <field name="behavior_points" widget="statinfo" string="Behavior Pts"/>
+                </button>
+                <button name="action_view_homework" type="object" class="oe_stat_button" icon="fa-book">
+                    <field name="homework_count" widget="statinfo" string="Homework"/>
+                </button>
+            </div>
+            <xpath expr="//notebook" position="inside">
+                <page string="Enrollment History" name="enrollment_history">
+                    <field name="enrollment_ids" readonly="1">
+                        <tree>
+                            <field name="academic_year_id"/>
+                            <field name="grade_level_id"/>
+                            <field name="class_id"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="year_result"/>
+                            <field name="average_percentage"/>
+                            <field name="result"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

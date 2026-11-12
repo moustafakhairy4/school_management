@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================== Trips & Activities (home app) ===================== -->
+    <menuitem id="menu_school_trips_root"
+              name="Trips &amp; Activities"
+              web_icon="school_management_trips,static/description/icon.png"
+              sequence="4"
+              groups="school_management_trips.group_school_trips,school_management.group_school_manager"/>
+
+    <menuitem id="menu_school_trips_operations"
+              name="Trips"
+              parent="menu_school_trips_root"
+              sequence="10"/>
+
+    <menuitem id="menu_school_trip"
+              name="Trips"
+              parent="menu_school_trips_operations"
+              action="action_school_trip"
+              sequence="10"/>
+
+    <menuitem id="menu_school_trip_registration"
+              name="Registrations"
+              parent="menu_school_trips_operations"
+              action="action_school_trip_registration"
+              sequence="20"/>
+
+    <menuitem id="menu_school_parent_event"
+              name="Notify Parents"
+              parent="menu_school_trips_operations"
+              action="action_school_parent_event_wizard"
+              sequence="30"/>
+
+    <menuitem id="menu_school_trips_people"
+              name="People"
+              parent="menu_school_trips_root"
+              sequence="20"/>
+
+    <menuitem id="menu_school_trips_students"
+              name="Students"
+              parent="menu_school_trips_people"
+              action="school_management.action_school_student"
+              sequence="10"/>
+
+    <menuitem id="menu_school_trips_parents"
+              name="Responsibles"
+              parent="menu_school_trips_people"
+              action="school_management.action_school_parent_relation"
+              sequence="20"/>
+
+    <menuitem id="menu_school_trips_classes"
+              name="Classes"
+              parent="menu_school_trips_people"
+              action="school_management.action_school_class"
+              sequence="30"/>
+
+    <menuitem id="menu_school_trips_configuration"
+              name="Configuration"
+              parent="menu_school_trips_root"
+              sequence="90"/>
+
+    <menuitem id="menu_school_trips_config_school"
+              name="Schools"
+              parent="menu_school_trips_configuration"
+              action="school_management.action_school_school"
+              sequence="10"/>
+
+    <menuitem id="menu_school_trips_config_year"
+              name="Academic Years"
+              parent="menu_school_trips_configuration"
+              action="school_management.action_school_academic_year"
+              sequence="20"/>
+</odoo>

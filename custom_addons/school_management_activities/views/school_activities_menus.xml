@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_school_activities"
+              name="Activities &amp; Sports"
+              parent="school_management.menu_school_root"
+              sequence="30"/>
+
+    <menuitem id="menu_school_activity"
+              name="Activities &amp; Teams"
+              parent="menu_school_activities"
+              action="action_school_activity"
+              sequence="10"/>
+    <menuitem id="menu_school_activity_registration"
+              name="Registrations"
+              parent="menu_school_activities"
+              action="action_school_activity_registration"
+              sequence="20"/>
+    <menuitem id="menu_school_activity_session"
+              name="Sessions"
+              parent="menu_school_activities"
+              action="action_school_activity_session"
+              sequence="30"/>
+    <menuitem id="menu_school_activity_event"
+              name="Competitions &amp; Events"
+              parent="menu_school_activities"
+              action="action_school_activity_event"
+              sequence="40"/>
+    <menuitem id="menu_school_activity_achievement"
+              name="Achievements"
+              parent="menu_school_activities"
+              action="action_school_activity_achievement"
+              sequence="50"/>
+
+    <menuitem id="menu_school_activity_category"
+              name="Activity Categories"
+              parent="school_management.menu_school_configuration"
+              action="action_school_activity_category"
+              groups="group_school_activities"
+              sequence="80"/>
+</odoo>

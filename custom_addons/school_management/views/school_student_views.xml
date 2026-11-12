@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_student_tree" model="ir.ui.view">
+        <field name="name">school.student.tree</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="student_code" string="Student Sequence"/>
+                <field name="school_id"/>
+                <field name="grade_level_id"/>
+                <field name="class_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_student_form" model="ir.ui.view">
+        <field name="name">school.student.form</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_enroll" type="object" string="Enroll" invisible="state == 'enrolled'"/>
+                    <button name="action_set_alumni" type="object" string="Set Alumni" invisible="state == 'alumni'"/>
+                    <button name="action_withdraw" type="object" string="Withdraw" invisible="state == 'withdrawn'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,enrolled,alumni,withdrawn"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_siblings" type="object" class="oe_stat_button"
+                                icon="fa-users" invisible="not sibling_count">
+                            <field name="sibling_count" widget="statinfo" string="Siblings"/>
+                        </button>
+                        <button name="action_view_exam_results" type="object" class="oe_stat_button"
+                                icon="fa-pencil-square-o">
+                            <field name="exam_result_count" widget="statinfo" string="Exams"/>
+                        </button>
+                    </div>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Student Name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" groups="base.group_no_one"/>
+                            <field name="student_code" string="Student Sequence"/>
+                            <field name="school_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="grade_level_id"/>
+                            <field name="class_id"/>
+                            <field name="academic_year_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="birth_date"/>
+                            <field name="gender"/>
+                            <field name="nationality_id"/>
+                            <field name="national_id"/>
+                            <field name="admission_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Responsibles" name="parents">
+                            <field name="parent_relation_ids" mode="kanban">
+                                <kanban>
+                                    <field name="parent_id"/>
+                                    <field name="relation_type"/>
+                                    <field name="email"/>
+                                    <field name="phone"/>
+                                    <field name="is_fee_payer"/>
+                                    <field name="is_pickup_authorized"/>
+                                    <field name="is_emergency_contact"/>
+                                    <field name="lives_with_student"/>
+                                    <field name="custody_notes"/>
+                                    <templates>
+                                        <t t-name="kanban-box">
+                                            <div class="oe_kanban_global_click o_kanban_record_has_image_fill">
+                                                <div class="o_kanban_image">
+                                                    <img t-att-src="kanban_image('res.partner', 'image_128', record.parent_id.raw_value)"
+                                                         alt="Responsible"/>
+                                                </div>
+                                                <div class="oe_kanban_details">
+                                                    <strong class="o_kanban_record_title">
+                                                        <field name="parent_id"/>
+                                                    </strong>
+                                                    <div><field name="relation_type"/></div>
+                                                    <div><field name="email"/></div>
+                                                    <div><field name="phone"/></div>
+                                                    <div class="mt-1">
+                                                        <span t-if="record.is_fee_payer.raw_value" class="badge text-bg-primary">Fee Payer</span>
+                                                        <span t-if="record.is_pickup_authorized.raw_value" class="badge text-bg-info">Pickup</span>
+                                                        <span t-if="record.is_emergency_contact.raw_value" class="badge text-bg-warning">Emergency</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                                <form string="Responsible">
+                                    <group>
+                                        <group>
+                                            <field name="parent_id"/>
+                                            <field name="relation_type"/>
+                                            <field name="email"/>
+                                            <field name="phone"/>
+                                        </group>
+                                        <group>
+                                            <field name="is_fee_payer"/>
+                                            <field name="is_pickup_authorized"/>
+                                            <field name="is_emergency_contact"/>
+                                            <field name="lives_with_student"/>
+                                            <field name="custody_notes"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Health &amp; Support" name="health">
+                            <group>
+                                <field name="blood_group"/>
+                                <field name="special_needs"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_student_kanban" model="ir.ui.view">
+        <field name="name">school.student.kanban</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="id"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record_has_image_fill">
+                            <div class="o_kanban_image_fill_left d-none d-md-block"
+                                 t-attf-style="background-image: url(#{kanban_image('school.student', 'image_128', record.id.raw_value)})"/>
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title"><field name="name"/></strong>
+                                <div><field name="student_code"/></div>
+                                <div><field name="class_id"/></div>
+                                <div><field name="school_id"/></div>
+                                <field name="state" widget="badge" decoration-success="state == 'enrolled'" decoration-muted="state in ('alumni', 'withdrawn')"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_school_student_search" model="ir.ui.view">
+        <field name="name">school.student.search</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <search string="Students">
+                <field name="name"/>
+                <field name="student_code" string="Student Sequence"/>
+                <field name="email"/>
+                <field name="school_id"/>
+                <field name="grade_level_id"/>
+                <field name="class_id"/>
+                <filter string="Enrolled" name="enrolled" domain="[('state', '=', 'enrolled')]"/>
+                <filter string="Withdrawn" name="withdrawn" domain="[('state', '=', 'withdrawn')]"/>
+                <filter string="Alumni" name="alumni" domain="[('state', '=', 'alumni')]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="School" name="group_school" context="{'group_by': 'school_id'}"/>
+                    <filter string="Grade" name="group_grade" context="{'group_by': 'grade_id'}"/>
+                    <filter string="Class" name="group_class" context="{'group_by': 'latest_class_id'}"/>
+                    <filter string="Gender" name="group_gender" context="{'group_by': 'gender'}"/>
+                    <filter string="Nationality" name="group_nationality" context="{'group_by': 'nationality_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Stage" name="group_stage" context="{'group_by': 'stage'}"/>
+                </group>
+                <searchpanel>
+                    <field name="school_id" string="School" icon="fa-university" enable_counters="1"/>
+                    <field name="grade_id" string="Grade" icon="fa-graduation-cap" enable_counters="1"/>
+                    <field name="latest_class_id" string="Class" icon="fa-users" enable_counters="1"/>
+                    <field name="gender" string="Gender" icon="fa-venus-mars" enable_counters="1"/>
+                    <field name="nationality_id" string="Nationality" icon="fa-flag" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_student" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">school.student</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_school_student_search"/>
+    </record>
+</odoo>

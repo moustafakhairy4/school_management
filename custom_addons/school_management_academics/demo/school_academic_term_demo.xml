@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 2024/2025 -->
+        <record id="demo_term_2024_1" model="school.academic.term">
+            <field name="name">Term 1</field>
+            <field name="sequence">1</field>
+            <field name="academic_year_id" ref="school_management.demo_year_prev2"/>
+            <field name="date_start">2024-08-01</field>
+            <field name="date_end">2024-11-30</field>
+            <field name="state">closed</field>
+        </record>
+        <record id="demo_term_2024_2" model="school.academic.term">
+            <field name="name">Term 2</field>
+            <field name="sequence">2</field>
+            <field name="academic_year_id" ref="school_management.demo_year_prev2"/>
+            <field name="date_start">2024-12-01</field>
+            <field name="date_end">2025-03-31</field>
+            <field name="state">closed</field>
+        </record>
+        <record id="demo_term_2024_3" model="school.academic.term">
+            <field name="name">Term 3</field>
+            <field name="sequence">3</field>
+            <field name="academic_year_id" ref="school_management.demo_year_prev2"/>
+            <field name="date_start">2025-04-01</field>
+            <field name="date_end">2025-07-31</field>
+            <field name="state">closed</field>
+        </record>
+        <!-- 2025/2026 -->
+        <record id="demo_term_2025_1" model="school.academic.term">
+            <field name="name">Term 1</field>
+            <field name="sequence">1</field>
+            <field name="academic_year_id" ref="school_management.demo_year_prev"/>
+            <field name="date_start">2025-08-01</field>
+            <field name="date_end">2025-11-30</field>
+            <field name="state">closed</field>
+        </record>
+        <record id="demo_term_2025_2" model="school.academic.term">
+            <field name="name">Term 2</field>
+            <field name="sequence">2</field>
+            <field name="academic_year_id" ref="school_management.demo_year_prev"/>
+            <field name="date_start">2025-12-01</field>
+            <field name="date_end">2026-03-31</field>
+            <field name="state">closed</field>
+        </record>
+        <record id="demo_term_2025_3" model="school.academic.term">
+            <field name="name">Term 3</field>
+            <field name="sequence">3</field>
+            <field name="academic_year_id" ref="school_management.demo_year_prev"/>
+            <field name="date_start">2026-04-01</field>
+            <field name="date_end">2026-07-31</field>
+            <field name="state">closed</field>
+        </record>
+        <!-- 2026/2027 -->
+        <record id="demo_term_2026_1" model="school.academic.term">
+            <field name="name">Term 1</field>
+            <field name="sequence">1</field>
+            <field name="academic_year_id" ref="school_management.demo_year_current"/>
+            <field name="date_start">2026-08-01</field>
+            <field name="date_end">2026-11-30</field>
+            <field name="state">open</field>
+        </record>
+        <record id="demo_term_2026_2" model="school.academic.term">
+            <field name="name">Term 2</field>
+            <field name="sequence">2</field>
+            <field name="academic_year_id" ref="school_management.demo_year_current"/>
+            <field name="date_start">2026-12-01</field>
+            <field name="date_end">2027-03-31</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_term_2026_3" model="school.academic.term">
+            <field name="name">Term 3</field>
+            <field name="sequence">3</field>
+            <field name="academic_year_id" ref="school_management.demo_year_current"/>
+            <field name="date_start">2027-04-01</field>
+            <field name="date_end">2027-07-31</field>
+            <field name="state">draft</field>
+        </record>
+        <!-- 2027/2028 -->
+        <record id="demo_term_2027_1" model="school.academic.term">
+            <field name="name">Term 1</field>
+            <field name="sequence">1</field>
+            <field name="academic_year_id" ref="school_management.demo_year_draft"/>
+            <field name="date_start">2027-08-01</field>
+            <field name="date_end">2027-11-30</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_term_2027_2" model="school.academic.term">
+            <field name="name">Term 2</field>
+            <field name="sequence">2</field>
+            <field name="academic_year_id" ref="school_management.demo_year_draft"/>
+            <field name="date_start">2027-12-01</field>
+            <field name="date_end">2028-03-31</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_term_2027_3" model="school.academic.term">
+            <field name="name">Term 3</field>
+            <field name="sequence">3</field>
+            <field name="academic_year_id" ref="school_management.demo_year_draft"/>
+            <field name="date_start">2028-04-01</field>
+            <field name="date_end">2028-07-31</field>
+            <field name="state">draft</field>
+        </record>
+    </data>
+</odoo>

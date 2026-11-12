@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_activity_confirmed" model="mail.template">
+        <field name="name">School: Activity Registration Confirmed</field>
+        <field name="model_id" ref="model_school_activity_registration"/>
+        <field name="subject">{{ object.student_id.name }} is registered for {{ object.activity_id.name }}</field>
+        <field name="email_from">{{ (object.school_id.email or object.env.company.email or user.email_formatted) }}</field>
+        <field name="partner_to">{{ ','.join(str(p.id) for p in object.student_id.get_parents_with_email()) }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+            <div style="margin:0px;padding:0px;">
+                <p>Dear parent,</p>
+                <p>
+                    <strong><t t-out="object.student_id.name"/></strong> is confirmed for
+                    <strong><t t-out="object.activity_id.name"/></strong>
+                    (<t t-out="object.activity_id.date_start"/> to <t t-out="object.activity_id.date_end"/>).
+                </p>
+                <ul t-if="object.activity_id.schedule_ids">
+                    <li t-foreach="object.activity_id.schedule_ids" t-as="slot">
+                        <t t-out="dict(slot._fields['weekday'].selection).get(slot.weekday)"/>
+                        <t t-out="'%02d:%02d' % (int(slot.hour_from), round(slot.hour_from % 1 * 60))"/> -
+                        <t t-out="'%02d:%02d' % (int(slot.hour_to), round(slot.hour_to % 1 * 60))"/>
+                        <t t-if="slot.location or object.activity_id.location">
+                            at <t t-out="slot.location or object.activity_id.location"/>
+                        </t>
+                    </li>
+                </ul>
+                <p t-if="object.sale_order_id">
+                    Fee: <t t-out="object.sale_order_id.amount_total"/> <t t-out="object.sale_order_id.currency_id.name"/>.
+                    <a t-att-href="object.sale_order_id.get_portal_url()"
+                       style="background-color:#875A7B;padding:8px 16px;color:#fff;border-radius:5px;text-decoration:none;">
+                        Pay online
+                    </a>
+                </p>
+                <p>Best regards,<br/><t t-out="object.school_id.name"/></p>
+            </div>
+        </field>
+    </record>
+</odoo>

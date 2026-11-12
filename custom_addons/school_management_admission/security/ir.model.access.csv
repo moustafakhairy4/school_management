@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_school_admission_user,school.admission.user,model_school_admission,school_management.group_school_user,1,0,0,0
+access_school_admission_manager,school.admission.manager,model_school_admission,school_management.group_school_manager,1,1,1,1
+access_school_admission_student_user,school.admission.student.user,model_school_admission_student,school_management.group_school_user,1,0,0,0
+access_school_admission_student_manager,school.admission.student.manager,model_school_admission_student,school_management.group_school_manager,1,1,1,1
+access_school_admission_tag_user,school.admission.tag.user,model_school_admission_tag,school_management.group_school_user,1,0,0,0
+access_school_admission_tag_manager,school.admission.tag.manager,model_school_admission_tag,school_management.group_school_manager,1,1,1,1

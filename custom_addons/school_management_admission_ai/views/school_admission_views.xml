@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_admission_form_ai" model="ir.ui.view">
+        <field name="name">school.admission.form.ai</field>
+        <field name="model">school.admission</field>
+        <field name="inherit_id" ref="school_management_admission.view_school_admission_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_submit']" position="after">
+                <button name="action_open_ai_import_wizard" type="object"
+                        string="Import Students (AI)"
+                        invisible="state != 'draft'"
+                        class="btn-secondary"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

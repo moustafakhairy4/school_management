@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_school_portal" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.school.portal</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="school_management.res_config_settings_view_form_school"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='school_setting_container']" position="after">
+                <block title="Parent Portal" name="school_portal_setting_container">
+                    <setting string="Auto-create portal users"
+                             help="Create a portal user automatically when a parent with an email is linked to a student.">
+                        <field name="school_auto_portal_user"/>
+                    </setting>
+                    <setting string="Send portal invitations"
+                             help="Email the portal welcome / signup link when a parent user is created."
+                             invisible="not school_auto_portal_user">
+                        <field name="school_auto_portal_invite"/>
+                    </setting>
+                    <setting string="Clinic privacy"
+                             help="Hide diagnosis, treatment notes and supplies from parents on the portal.">
+                        <field name="school_clinic_portal_privacy"/>
+                    </setting>
+                    <setting string="Automatic payment links"
+                             help="Email parents a portal payment link when admission or trip fee orders are created.">
+                        <field name="school_send_payment_links"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

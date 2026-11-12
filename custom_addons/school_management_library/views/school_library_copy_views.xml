@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_library_copy_tree" model="ir.ui.view">
+        <field name="name">school.library.copy.tree</field>
+        <field name="model">school.library.copy</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="book_id"/>
+                <field name="location"/>
+                <field name="school_id"/>
+                <field name="state"
+                          decoration-success="state == 'available'"
+                          decoration-warning="state == 'borrowed'"
+                          decoration-danger="state in ('lost', 'maintenance')"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_library_copy_form" model="ir.ui.view">
+        <field name="name">school.library.copy.form</field>
+        <field name="model">school.library.copy</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_set_available" type="object" string="Set Available"
+                            invisible="state == 'available'"/>
+                    <button name="action_set_maintenance" type="object" string="Maintenance"
+                            invisible="state in ('maintenance', 'borrowed')"/>
+                    <button name="action_set_lost" type="object" string="Mark Lost"
+                            invisible="state == 'lost'" class="btn-secondary"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="available,borrowed,maintenance,lost"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="book_id"/>
+                            <field name="location"/>
+                        </group>
+                        <group>
+                            <field name="school_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="current_borrow_id" readonly="1"
+                                      invisible="not current_borrow_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_library_copy" model="ir.actions.act_window">
+        <field name="name">Copies</field>
+        <field name="res_model">school.library.copy</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

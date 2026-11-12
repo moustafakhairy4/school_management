@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_school_library_root"
+              name="Library"
+              web_icon="school_management_library,static/description/icon.png"
+              sequence="3"
+              groups="school_management_library.group_school_librarian"/>
+
+    <menuitem id="menu_school_library_operations"
+              name="Operations"
+              parent="menu_school_library_root"
+              sequence="10"/>
+
+    <menuitem id="menu_school_library_borrow"
+              name="Borrows"
+              parent="menu_school_library_operations"
+              action="action_school_library_borrow"
+              sequence="10"/>
+
+    <menuitem id="menu_school_library_borrow_overdue"
+              name="Overdue"
+              parent="menu_school_library_operations"
+              action="action_school_library_borrow_overdue"
+              sequence="20"/>
+
+    <menuitem id="menu_school_library_catalog"
+              name="Catalog"
+              parent="menu_school_library_root"
+              sequence="20"/>
+
+    <menuitem id="menu_school_library_book"
+              name="Books"
+              parent="menu_school_library_catalog"
+              action="action_school_library_book"
+              sequence="10"/>
+
+    <menuitem id="menu_school_library_copy"
+              name="Copies"
+              parent="menu_school_library_catalog"
+              action="action_school_library_copy"
+              sequence="20"/>
+
+    <menuitem id="menu_school_library_configuration"
+              name="Configuration"
+              parent="menu_school_library_root"
+              sequence="90"
+              groups="school_management.group_school_manager"/>
+
+    <menuitem id="menu_school_library_settings"
+              name="Settings"
+              parent="menu_school_library_configuration"
+              action="school_management.action_school_config_settings"
+              groups="base.group_system"
+              sequence="5"/>
+</odoo>

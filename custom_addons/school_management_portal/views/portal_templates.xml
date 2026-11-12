@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_menu_school" name="Portal breadcrumbs: school" inherit_id="portal.portal_breadcrumbs" priority="30">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name in ('school_students', 'school_student', 'school_exams', 'school_grades', 'school_fees', 'school_attendance', 'school_clinic', 'school_timetable', 'school_student_requests')"
+                t-attf-class="breadcrumb-item #{'active' if page_name == 'school_students' and not student else ''}">
+                <a t-if="student" href="/my/students">My Students</a>
+                <t t-else="">My Students</t>
+            </li>
+            <li t-if="page_name in ('school_requests', 'school_request', 'school_request_new')"
+                t-attf-class="breadcrumb-item #{'active' if page_name == 'school_requests' else ''}">
+                <a t-if="page_name != 'school_requests'" href="/my/requests">My Requests</a>
+                <t t-else="">My Requests</t>
+            </li>
+            <li t-if="student and page_name not in ('school_requests', 'school_request_new')"
+                t-attf-class="breadcrumb-item #{'active' if page_name == 'school_student' else ''}">
+                <a t-if="page_name != 'school_student'" t-attf-href="/my/students/{{ student.id }}">
+                    <t t-out="student.name"/>
+                </a>
+                <t t-else="" t-out="student.name"/>
+            </li>
+            <li t-if="page_name == 'school_exams'" class="breadcrumb-item active">Exams</li>
+            <li t-if="page_name == 'school_grades'" class="breadcrumb-item active">Results</li>
+            <li t-if="page_name == 'school_fees'" class="breadcrumb-item active">Fees</li>
+            <li t-if="page_name == 'school_attendance'" class="breadcrumb-item active">Attendance</li>
+            <li t-if="page_name == 'school_clinic'" class="breadcrumb-item active">Clinic</li>
+            <li t-if="page_name == 'school_timetable'" class="breadcrumb-item active">Timetable</li>
+            <li t-if="page_name == 'school_student_requests'" class="breadcrumb-item active">Requests</li>
+            <li t-if="page_name == 'school_request_new'" class="breadcrumb-item active">New Request</li>
+            <li t-if="page_name == 'school_request'" class="breadcrumb-item active">
+                <t t-out="parent_request.name"/>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_home_school" name="Show Students" customize_show="True" inherit_id="portal.portal_my_home" priority="30">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_client_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_client_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">My Students</t>
+                <t t-set="url" t-value="'/my/students'"/>
+                <t t-set="text">View exams, results, attendance and clinic records</t>
+                <t t-set="placeholder_count" t-value="'school_student_count'"/>
+                <t t-set="show_count" t-value="True"/>
+            </t>
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Parent Requests</t>
+                <t t-set="url" t-value="'/my/requests'"/>
+                <t t-set="text">Ask questions or request sick leave and other services</t>
+                <t t-set="placeholder_count" t-value="'school_request_count'"/>
+                <t t-set="show_count" t-value="True"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="portal_my_students" name="My Students">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3>My Students</h3>
+                <div t-if="not students" class="alert alert-warning" role="alert">
+                    No students are linked to your parent account.
+                </div>
+                <t t-if="students" t-call="portal.portal_table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Sequence</th>
+                            <th>School</th>
+                            <th>Class</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <t t-foreach="students" t-as="student">
+                        <tr>
+                            <td>
+                                <a t-attf-href="/my/students/{{ student.id }}">
+                                    <t t-out="student.name"/>
+                                </a>
+                            </td>
+                            <td><t t-out="student.student_code"/></td>
+                            <td><t t-out="student.school_id.name"/></td>
+                            <td><t t-out="student.class_id.name"/></td>
+                            <td><t t-out="student.state"/></td>
+                        </tr>
+                    </t>
+                </t>
+                <div t-if="pager" class="o_portal_pager text-center">
+                    <t t-call="portal.pager"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_student" name="Student Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3><t t-out="student.name"/></h3>
+                <p>
+                    <strong>Sequence:</strong> <t t-out="student.student_code"/><br/>
+                    <strong>School:</strong> <t t-out="student.school_id.name"/><br/>
+                    <strong>Class:</strong> <t t-out="student.class_id.name or '-'"/><br/>
+                    <strong>Grade:</strong> <t t-out="student.grade_level_id.name or '-'"/><br/>
+                    <strong>Status:</strong> <t t-out="student.state"/>
+                </p>
+                <div class="row g-2">
+                    <div class="col-md-4 col-lg-2">
+                        <a class="btn btn-primary w-100" t-attf-href="/my/students/{{ student.id }}/exams">Exams</a>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <a class="btn btn-primary w-100" t-attf-href="/my/students/{{ student.id }}/grades">Results</a>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <a class="btn btn-primary w-100" t-attf-href="/my/students/{{ student.id }}/attendance">Attendance</a>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <a class="btn btn-primary w-100" t-attf-href="/my/students/{{ student.id }}/clinic">Clinic</a>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <a class="btn btn-primary w-100" t-attf-href="/my/students/{{ student.id }}/requests">Requests</a>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <a class="btn btn-primary w-100" t-attf-href="/my/students/{{ student.id }}/fees">Fees</a>
+                    </div>
+                    <div class="col-md-4 col-lg-2">
+                        <a class="btn btn-primary w-100" t-attf-href="/my/students/{{ student.id }}/timetable">Timetable</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_student_exams" name="Student Exams">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3>Exams — <t t-out="student.name"/></h3>
+                <div t-if="not exam_rows" class="alert alert-info">No published exams yet.</div>
+                <t t-if="exam_rows" t-call="portal.portal_table">
+                    <thead>
+                        <tr>
+                            <th>Exam</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Teacher</th>
+                            <th>Status</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+                    <t t-foreach="exam_rows" t-as="row">
+                        <tr>
+                            <td><t t-out="row['exam'].name"/></td>
+                            <td><t t-out="row['exam'].subject_id.name"/></td>
+                            <td><t t-out="row['exam'].exam_date"/></td>
+                            <td><t t-out="row['exam'].teacher_id.name"/></td>
+                            <td><t t-out="row['exam'].state"/></td>
+                            <td>
+                                <t t-if="row['result']">
+                                    <t t-out="row['result'].score"/> / <t t-out="row['result'].max_score"/>
+                                </t>
+                                <t t-else="">-</t>
+                            </td>
+                        </tr>
+                    </t>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_student_grades" name="Student Results">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3>Results — <t t-out="student.name"/></h3>
+                <div t-if="not results" class="alert alert-info">No exam results yet.</div>
+                <t t-if="results" t-call="portal.portal_table">
+                    <thead>
+                        <tr>
+                            <th>Exam</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Score</th>
+                            <th>Max</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <t t-foreach="results" t-as="result">
+                        <tr>
+                            <td><t t-out="result.exam_id.name"/></td>
+                            <td><t t-out="result.subject_id.name"/></td>
+                            <td><t t-out="result.exam_id.exam_date"/></td>
+                            <td><t t-out="result.score"/></td>
+                            <td><t t-out="result.max_score"/></td>
+                            <td><t t-out="result.notes or ''"/></td>
+                        </tr>
+                    </t>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_student_fees" name="Student Fees">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3>Fees — <t t-out="student.name"/></h3>
+                <div t-if="not fees" class="alert alert-info">No fees found.</div>
+                <t t-foreach="fees" t-as="fee">
+                    <div class="mb-4">
+                        <h5>
+                            <t t-out="fee.name"/>
+                            <span class="badge text-bg-secondary"><t t-out="fee.state"/></span>
+                        </h5>
+                        <p>
+                            Total: <t t-out="fee.amount_total"/> —
+                            Paid: <t t-out="fee.amount_paid"/> —
+                            Residual: <t t-out="fee.amount_residual"/>
+                            <t t-if="fee.payment_term_id">
+                                — Payment terms: <t t-out="fee.payment_term_id.display_name"/>
+                            </t>
+                        </p>
+                        <t t-if="fee.invoice_ids" t-call="portal.portal_table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice</th>
+                                    <th>Due date</th>
+                                    <th>Amount</th>
+                                    <th>Residual</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <t t-foreach="fee.invoice_ids" t-as="invoice">
+                                <tr>
+                                    <td><t t-out="invoice.name"/></td>
+                                    <td><t t-out="invoice.invoice_date_due"/></td>
+                                    <td><t t-out="invoice.amount_total"/></td>
+                                    <td><t t-out="invoice.amount_residual"/></td>
+                                    <td><t t-out="invoice.payment_state"/></td>
+                                </tr>
+                            </t>
+                        </t>
+                        <div t-if="not fee.invoice_ids" class="text-muted">
+                            No invoice yet. Installments follow the sales order payment terms.
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_student_attendance" name="Student Attendance">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3>Attendance — <t t-out="student.name"/></h3>
+                <div t-if="not attendance_lines" class="alert alert-info">No confirmed attendance records.</div>
+                <t t-if="attendance_lines" t-call="portal.portal_table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Class</th>
+                            <th>Subject</th>
+                            <th>Status</th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <t t-foreach="attendance_lines" t-as="line">
+                        <tr>
+                            <td><t t-out="line.date"/></td>
+                            <td><t t-out="line.class_id.name"/></td>
+                            <td><t t-out="line.sheet_id.subject_id.name or 'General'"/></td>
+                            <td><t t-out="line.status"/></td>
+                            <td><t t-out="line.note or ''"/></td>
+                        </tr>
+                    </t>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_student_clinic" name="Student Clinic Records">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3>Clinic — <t t-out="student.name"/></h3>
+                <div t-if="clinic_privacy" class="alert alert-secondary">
+                    Medical details are limited for privacy. Contact the school clinic for full records.
+                </div>
+                <div t-if="not clinic_visits" class="alert alert-info">No clinic visits recorded.</div>
+                <t t-foreach="clinic_visits" t-as="visit">
+                    <div class="mb-4 border-bottom pb-3">
+                        <h5>
+                            <t t-out="visit.name"/>
+                            <span class="badge text-bg-secondary"><t t-out="visit.state"/></span>
+                        </h5>
+                        <p>
+                            <strong>Date:</strong> <t t-out="visit.visit_date"/><br/>
+                            <strong>Doctor:</strong> <t t-out="visit.doctor_id.name"/><br/>
+                            <strong>Reason:</strong> <t t-out="visit.reason"/><br/>
+                            <t t-if="not clinic_privacy and visit.diagnosis">
+                                <strong>Diagnosis:</strong> <t t-out="visit.diagnosis"/><br/>
+                            </t>
+                            <t t-if="not clinic_privacy and visit.treatment_notes">
+                                <strong>Treatment:</strong> <t t-out="visit.treatment_notes"/>
+                            </t>
+                        </p>
+                        <t t-if="not clinic_privacy and visit.line_ids">
+                            <p class="mb-1"><strong>Supplies used</strong></p>
+                            <t t-call="portal.portal_table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Quantity</th>
+                                        <th>Note</th>
+                                    </tr>
+                                </thead>
+                                <t t-foreach="visit.line_ids" t-as="line">
+                                    <tr>
+                                        <td><t t-out="line.product_id.name"/></td>
+                                        <td><t t-out="line.quantity"/> <t t-out="line.uom_id.name"/></td>
+                                        <td><t t-out="line.note or ''"/></td>
+                                    </tr>
+                                </t>
+                            </t>
+                        </t>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_requests" name="My Parent Requests">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="mb-0">My Requests</h3>
+                    <a class="btn btn-primary" href="/my/requests/new">New Request</a>
+                </div>
+                <div t-if="not parent_requests" class="alert alert-info">
+                    You have not submitted any requests yet.
+                </div>
+                <t t-if="parent_requests" t-call="portal.portal_table">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Type</th>
+                            <th>Subject</th>
+                            <th>Student</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <t t-foreach="parent_requests" t-as="req">
+                        <tr>
+                            <td>
+                                <a t-attf-href="/my/requests/{{ req.id }}"><t t-out="req.name"/></a>
+                            </td>
+                            <td><t t-out="request_types.get(req.request_type)"/></td>
+                            <td><t t-out="req.subject"/></td>
+                            <td><t t-out="req.student_id.name"/></td>
+                            <td><t t-out="req.state"/></td>
+                        </tr>
+                    </t>
+                </t>
+                <div t-if="pager" class="o_portal_pager text-center">
+                    <t t-call="portal.pager"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_student_requests" name="Student Parent Requests">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="mb-0">Requests — <t t-out="student.name"/></h3>
+                    <a class="btn btn-primary" t-attf-href="/my/requests/new?student_id={{ student.id }}">New Request</a>
+                </div>
+                <div t-if="not parent_requests" class="alert alert-info">No requests for this student.</div>
+                <t t-if="parent_requests" t-call="portal.portal_table">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Type</th>
+                            <th>Subject</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <t t-foreach="parent_requests" t-as="req">
+                        <tr>
+                            <td>
+                                <a t-attf-href="/my/requests/{{ req.id }}"><t t-out="req.name"/></a>
+                            </td>
+                            <td><t t-out="request_types.get(req.request_type)"/></td>
+                            <td><t t-out="req.subject"/></td>
+                            <td><t t-out="req.state"/></td>
+                        </tr>
+                    </t>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_request" name="Parent Request Detail">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3><t t-out="parent_request.name"/></h3>
+                <p>
+                    <strong>Type:</strong> <t t-out="request_types.get(parent_request.request_type)"/><br/>
+                    <strong>Student:</strong> <t t-out="parent_request.student_id.name"/><br/>
+                    <strong>Status:</strong> <t t-out="parent_request.state"/><br/>
+                    <strong>Subject:</strong> <t t-out="parent_request.subject"/><br/>
+                    <t t-if="parent_request.date_from">
+                        <strong>From:</strong> <t t-out="parent_request.date_from"/>
+                        <strong>To:</strong> <t t-out="parent_request.date_to"/><br/>
+                    </t>
+                </p>
+                <div class="mb-3">
+                    <h5>Description</h5>
+                    <p t-out="parent_request.description"/>
+                </div>
+                <div t-if="parent_request.response" class="mb-3">
+                    <h5>School Response</h5>
+                    <p t-out="parent_request.response"/>
+                    <p t-if="parent_request.response_date" class="text-muted">
+                        Answered on <t t-out="parent_request.response_date"/>
+                    </p>
+                </div>
+                <div class="d-flex gap-2">
+                    <form t-if="parent_request.state == 'draft'" t-attf-action="/my/requests/{{ parent_request.id }}/submit" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" class="btn btn-primary">Submit Request</button>
+                    </form>
+                    <form t-if="parent_request.state in ('draft', 'submitted')" t-attf-action="/my/requests/{{ parent_request.id }}/cancel" method="post">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <button type="submit" class="btn btn-secondary">Cancel</button>
+                    </form>
+                    <a class="btn btn-link" href="/my/requests">Back to list</a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_request_new" name="New Parent Request">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3>New Request</h3>
+                <div t-if="error" class="alert alert-danger" t-out="error"/>
+                <div t-if="not students" class="alert alert-warning">
+                    No students are linked to your parent account.
+                </div>
+                <form t-if="students" action="/my/requests/new" method="post" class="o_portal_wrap">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="mb-3">
+                        <label class="form-label" for="student_id">Student</label>
+                        <select class="form-select" name="student_id" id="student_id" required="required">
+                            <t t-foreach="students" t-as="student">
+                                <option t-att-value="student.id"
+                                        t-att-selected="student.id == default_student_id and 'selected' or None">
+                                    <t t-out="student.name"/> (<t t-out="student.student_code"/>)
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="request_type">Request Type</label>
+                        <select class="form-select" name="request_type" id="request_type" required="required">
+                            <t t-foreach="request_types" t-as="rtype">
+                                <option t-att-value="rtype[0]"
+                                        t-att-selected="form.get('request_type') == rtype[0] and 'selected' or None">
+                                    <t t-out="rtype[1]"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="subject">Subject</label>
+                        <input class="form-control" type="text" name="subject" id="subject" required="required"
+                               t-att-value="form.get('subject') or ''"/>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="date_from">From (for leave)</label>
+                            <input class="form-control" type="date" name="date_from" id="date_from"
+                                   t-att-value="form.get('date_from') or ''"/>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="date_to">To (for leave)</label>
+                            <input class="form-control" type="date" name="date_to" id="date_to"
+                                   t-att-value="form.get('date_to') or ''"/>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="description">Details / Question</label>
+                        <textarea class="form-control" name="description" id="description" rows="5" required="required"><t t-esc="form.get('description') or ''"/></textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" name="submit" value="1" class="btn btn-primary">Submit</button>
+                        <button type="submit" name="save" value="1" class="btn btn-secondary">Save as Draft</button>
+                        <a href="/my/requests" class="btn btn-link">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_student_timetable" name="Student Timetable">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <div class="o_portal_wrap">
+                <h3>Timetable — <t t-out="student.name"/></h3>
+                <div t-if="not timetables" class="alert alert-info">No timetable published for this class.</div>
+                <t t-foreach="timetables" t-as="timetable">
+                    <h5 class="mt-3"><t t-out="timetable.name"/></h5>
+                    <t t-call="portal.portal_table">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Subject</th>
+                                <th>Teacher</th>
+                                <th>Room</th>
+                            </tr>
+                        </thead>
+                        <t t-foreach="timetable.line_ids" t-as="slot">
+                            <tr>
+                                <td><t t-out="dict(slot._fields['day_of_week'].selection).get(slot.day_of_week)"/></td>
+                                <td><t t-out="slot.hour_from"/></td>
+                                <td><t t-out="slot.hour_to"/></td>
+                                <td><t t-out="slot.subject_id.name"/></td>
+                                <td><t t-out="slot.teacher_id.name"/></td>
+                                <td><t t-out="slot.room or ''"/></td>
+                            </tr>
+                        </t>
+                    </t>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_school_legal_case" model="ir.sequence">
+        <field name="name">School Legal Case</field>
+        <field name="code">school.legal.case</field>
+        <field name="prefix">LEG/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_legal_case_type_tree" model="ir.ui.view">
+        <field name="name">school.legal.case.type.tree</field>
+        <field name="model">school.legal.case.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="party_type"/>
+                <field name="severity_default"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_legal_case_type_form" model="ir.ui.view">
+        <field name="name">school.legal.case.type.form</field>
+        <field name="model">school.legal.case.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="sequence"/>
+                        <field name="party_type"/>
+                        <field name="severity_default"/>
+                        <field name="active" invisible="1"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_legal_case_type" model="ir.actions.act_window">
+        <field name="name">Case Types</field>
+        <field name="res_model">school.legal.case.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

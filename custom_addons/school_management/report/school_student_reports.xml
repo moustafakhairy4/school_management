@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_student_id_card" model="ir.actions.report">
+        <field name="name">Student ID Card</field>
+        <field name="model">school.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">school_management.report_student_id_card</field>
+        <field name="report_file">school_management.report_student_id_card</field>
+        <field name="print_report_name">'ID Card - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_school_student"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_student_enrollment_certificate" model="ir.actions.report">
+        <field name="name">Enrollment Certificate</field>
+        <field name="model">school.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">school_management.report_student_enrollment_certificate</field>
+        <field name="report_file">school_management.report_student_enrollment_certificate</field>
+        <field name="print_report_name">'Enrollment Certificate - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_school_student"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_student_id_card">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="student">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <div style="width: 85.6mm; height: 54mm; border: 1px solid #555; border-radius: 3mm; padding: 3mm; margin-bottom: 6mm; page-break-inside: avoid;">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 28mm; vertical-align: top;">
+                                        <img t-if="student.image_128"
+                                             t-att-src="image_data_uri(student.image_128)"
+                                             style="width: 25mm; height: 30mm; object-fit: cover;"/>
+                                    </td>
+                                    <td style="vertical-align: top; font-size: 9pt;">
+                                        <div style="font-weight: bold; font-size: 10pt;" t-out="student.school_id.name"/>
+                                        <div style="font-size: 12pt; font-weight: bold; margin-top: 2mm;" t-out="student.name"/>
+                                        <div>No: <span t-out="student.student_code"/></div>
+                                        <div t-if="student.class_id">Class: <span t-out="student.class_id.name"/></div>
+                                        <div t-if="student.academic_year_id">Year: <span t-out="student.academic_year_id.name"/></div>
+                                        <div t-if="student.blood_group">Blood group: <span t-out="dict(student._fields['blood_group'].selection).get(student.blood_group)"/></div>
+                                    </td>
+                                    <td style="width: 20mm; vertical-align: bottom; text-align: right;">
+                                        <img t-att-src="'/report/barcode/?barcode_type=QR&amp;value=%s&amp;width=120&amp;height=120' % student.student_code"
+                                             style="width: 18mm; height: 18mm;"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div style="font-size: 7pt; margin-top: 2mm;" t-if="student.get_emergency_contacts()">
+                                Emergency: <t t-out="', '.join('%s %s' % (p.name, p.phone or p.mobile or '') for p in student.get_emergency_contacts()[:2])"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_student_enrollment_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="student">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center mt-4">Enrollment Certificate</h2>
+                        <p class="mt-5">
+                            This is to certify that <strong t-out="student.name"/>
+                            (student number <strong t-out="student.student_code"/>)
+                            <t t-if="student.birth_date">, born on <span t-field="student.birth_date"/>,</t>
+                            is
+                            <t t-if="student.state == 'enrolled'">currently enrolled</t>
+                            <t t-elif="student.state == 'alumni'">a graduate</t>
+                            <t t-else="">registered</t>
+                            at <strong t-out="student.school_id.name"/>
+                            <t t-if="student.class_id">
+                                in class <strong t-out="student.class_id.name"/>
+                                (<span t-out="student.grade_level_id.name"/>)
+                            </t>
+                            <t t-if="student.academic_year_id">
+                                for the academic year <strong t-out="student.academic_year_id.name"/>
+                            </t>.
+                        </p>
+                        <p t-if="student.admission_date">
+                            Admission date: <span t-field="student.admission_date"/>
+                        </p>
+                        <p class="mt-4">This certificate is issued upon request for official purposes.</p>
+                        <div class="row mt-5">
+                            <div class="col-6">
+                                Date: <span t-out="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                            </div>
+                            <div class="col-6 text-end">
+                                <div style="margin-top: 20mm; border-top: 1px solid #000; display: inline-block; min-width: 50mm;">
+                                    School Administration
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="school_student_portal_rule" model="ir.rule">
+        <field name="name">Parent portal: own students</field>
+        <field name="model_id" ref="school_management.model_school_student"/>
+        <field name="domain_force">[('parent_relation_ids.parent_id', 'child_of', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="school_parent_relation_portal_rule" model="ir.rule">
+        <field name="name">Parent portal: own parent relations</field>
+        <field name="model_id" ref="school_management.model_school_parent_relation"/>
+        <field name="domain_force">[('parent_id', 'child_of', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="school_exam_portal_rule" model="ir.rule">
+        <field name="name">Parent portal: children exams</field>
+        <field name="model_id" ref="school_management.model_school_exam"/>
+        <field name="domain_force">[('result_ids.student_id.parent_relation_ids.parent_id', 'child_of', user.partner_id.commercial_partner_id.id), ('state', 'in', ('done', 'sent'))]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="school_exam_result_portal_rule" model="ir.rule">
+        <field name="name">Parent portal: children exam results</field>
+        <field name="model_id" ref="school_management.model_school_exam_result"/>
+        <field name="domain_force">[('student_id.parent_relation_ids.parent_id', 'child_of', user.partner_id.commercial_partner_id.id), ('exam_id.state', 'in', ('done', 'sent'))]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="school_attendance_line_portal_rule" model="ir.rule">
+        <field name="name">Parent portal: children attendance</field>
+        <field name="model_id" ref="school_management.model_school_attendance_line"/>
+        <field name="domain_force">[('student_id.parent_relation_ids.parent_id', 'child_of', user.partner_id.commercial_partner_id.id), ('sheet_id.state', '=', 'done')]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="school_attendance_sheet_portal_rule" model="ir.rule">
+        <field name="name">Parent portal: children attendance sheets</field>
+        <field name="model_id" ref="school_management.model_school_attendance_sheet"/>
+        <field name="domain_force">[('line_ids.student_id.parent_relation_ids.parent_id', 'child_of', user.partner_id.commercial_partner_id.id), ('state', '=', 'done')]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="school_fee_portal_rule" model="ir.rule">
+        <field name="name">Parent portal: children fees</field>
+        <field name="model_id" ref="school_management_accounting.model_school_fee"/>
+        <field name="domain_force">[('student_id.parent_relation_ids.parent_id', 'child_of', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="school_doctor_visit_portal_rule" model="ir.rule">
+        <field name="name">Parent portal: children clinic visits</field>
+        <field name="model_id" ref="school_management_clinic.model_school_doctor_visit"/>
+        <field name="domain_force">[('student_id.parent_relation_ids.parent_id', 'child_of', user.partner_id.commercial_partner_id.id), ('state', 'in', ('confirmed', 'done'))]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="school_doctor_visit_line_portal_rule" model="ir.rule">
+        <field name="name">Parent portal: children clinic visit lines</field>
+        <field name="model_id" ref="school_management_clinic.model_school_doctor_visit_line"/>
+        <field name="domain_force">[('visit_id.student_id.parent_relation_ids.parent_id', 'child_of', user.partner_id.commercial_partner_id.id), ('visit_id.state', 'in', ('confirmed', 'done'))]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="school_parent_request_portal_rule" model="ir.rule">
+        <field name="name">Parent portal: own requests</field>
+        <field name="model_id" ref="school_management.model_school_parent_request"/>
+        <field name="domain_force">[('parent_id', 'child_of', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

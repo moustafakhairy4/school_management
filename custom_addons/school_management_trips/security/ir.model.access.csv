@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_school_trip_user,school.trip.user,model_school_trip,school_management.group_school_user,1,0,0,0
+access_school_trip_trips,school.trip.trips,model_school_trip,group_school_trips,1,1,1,0
+access_school_trip_manager,school.trip.manager,model_school_trip,school_management.group_school_manager,1,1,1,1
+access_school_trip_registration_user,school.trip.registration.user,model_school_trip_registration,school_management.group_school_user,1,0,0,0
+access_school_trip_registration_trips,school.trip.registration.trips,model_school_trip_registration,group_school_trips,1,1,1,0
+access_school_trip_registration_manager,school.trip.registration.manager,model_school_trip_registration,school_management.group_school_manager,1,1,1,1
+access_school_parent_event_wizard_trips,school.parent.event.wizard.trips,model_school_parent_event_wizard,group_school_trips,1,1,1,1
+access_school_parent_event_wizard_manager,school.parent.event.wizard.manager,model_school_parent_event_wizard,school_management.group_school_manager,1,1,1,1
+access_school_trip_portal,school.trip.portal,model_school_trip,base.group_portal,1,0,0,0
+access_school_trip_registration_portal,school.trip.registration.portal,model_school_trip_registration,base.group_portal,1,1,1,0

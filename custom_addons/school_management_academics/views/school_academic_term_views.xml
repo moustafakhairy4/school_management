@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_academic_term_tree" model="ir.ui.view">
+        <field name="name">school.academic.term.tree</field>
+        <field name="model">school.academic.term</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="academic_year_id"/>
+                <field name="school_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="grade_scale_id" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'open'" decoration-muted="state == 'closed'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_academic_term_form" model="ir.ui.view">
+        <field name="name">school.academic.term.form</field>
+        <field name="model">school.academic.term</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open" type="object" string="Start Term" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="%(action_school_report_card_generate)d" type="action" string="Generate Report Cards" invisible="state == 'draft'"/>
+                    <button name="action_close" type="object" string="Close Term" invisible="state != 'open'"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Planned" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_report_cards" type="object" class="oe_stat_button" icon="fa-graduation-cap">
+                            <field name="report_card_count" widget="statinfo" string="Report Cards"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Term 1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="academic_year_id"/>
+                            <field name="school_id"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="grade_scale_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_academic_term" model="ir.actions.act_window">
+        <field name="name">Academic Terms</field>
+        <field name="res_model">school.academic.term</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_school_academic_year_form_terms" model="ir.ui.view">
+        <field name="name">school.academic.year.form.terms</field>
+        <field name="model">school.academic.year</field>
+        <field name="inherit_id" ref="school_management.view_school_academic_year_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_generate_terms" type="object" string="Generate 3 Terms"
+                        invisible="term_ids" groups="school_management.group_school_manager"/>
+                <button name="%(action_school_promotion_wizard)d" type="action" string="Promote Students"
+                        groups="school_management.group_school_manager"/>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Terms" name="terms">
+                    <field name="term_ids" context="{'default_academic_year_id': id}">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="grade_scale_id"/>
+                            <field name="state"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

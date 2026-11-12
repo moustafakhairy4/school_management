@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_admission_ai_import_wizard_form" model="ir.ui.view">
+        <field name="name">school.admission.ai.import.wizard.form</field>
+        <field name="model">school.admission.ai.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Students (AI)">
+                <!-- Fields used by modifiers must stay at root -->
+                <field name="state" invisible="1"/>
+                <field name="school_id" invisible="1"/>
+
+                <!-- Upload step -->
+                <group invisible="state != 'upload'">
+                    <group string="Admission">
+                        <field name="admission_id" readonly="1"/>
+                        <field name="replace_existing"/>
+                    </group>
+                    <group string="Documents">
+                        <field name="attachment_ids" widget="many2many_binary"/>
+                    </group>
+                </group>
+
+                <!-- Preview step -->
+                <group invisible="state != 'preview'">
+                    <div class="alert alert-info" role="status" colspan="2">
+                        <field name="summary" readonly="1" nolabel="1"/>
+                    </div>
+                    <group>
+                        <field name="admission_id" readonly="1"/>
+                        <field name="replace_existing"/>
+                    </group>
+
+                    <separator string="Students to import"/>
+                    <field name="line_ids" nolabel="1" colspan="2">
+                        <tree editable="bottom"
+                              decoration-danger="not grade_level_id or not image_1920">
+                            <field name="image_1920" widget="image" options="{'size': [48, 48]}"/>
+                            <field name="name"/>
+                            <field name="grade_level_id"/>
+                            <field name="birth_date"/>
+                            <field name="gender"/>
+                            <field name="phone" optional="hide"/>
+                            <field name="email" optional="hide"/>
+                            <field name="city" optional="hide"/>
+                            <field name="country_id" optional="hide"/>
+                            <field name="notes" optional="hide"/>
+                            <field name="school_id" column_invisible="1"/>
+                        </tree>
+                        <form string="Student">
+                            <group>
+                                <group>
+                                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                                    <field name="name" required="1"/>
+                                    <field name="grade_level_id"/>
+                                    <field name="birth_date"/>
+                                    <field name="gender"/>
+                                    <field name="phone"/>
+                                    <field name="email"/>
+                                    <field name="lang_id"/>
+                                    <field name="notes"/>
+                                </group>
+                                <group>
+                                    <field name="street"/>
+                                    <field name="street2"/>
+                                    <field name="city"/>
+                                    <field name="state_id"/>
+                                    <field name="zip"/>
+                                    <field name="country_id"/>
+                                    <field name="school_id" invisible="1"/>
+                                </group>
+                            </group>
+                        </form>
+                    </field>
+                    <div colspan="2" class="text-muted">
+                        Set grade and picture on each row before Apply.
+                    </div>
+                </group>
+
+                <footer>
+                    <button name="action_extract" type="object" string="Extract with AI"
+                            class="btn-primary" invisible="state != 'upload'"/>
+                    <button name="action_back_to_upload" type="object" string="Back"
+                            invisible="state != 'preview'"/>
+                    <button name="action_apply" type="object" string="Apply to Admission"
+                            class="btn-primary" invisible="state != 'preview'"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

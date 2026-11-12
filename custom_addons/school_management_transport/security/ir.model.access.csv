@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_school_bus_trip_staff,school.bus.trip.staff,model_school_bus_trip,group_school_bus_staff,1,1,0,0
+access_school_bus_trip_transport,school.bus.trip.transport,model_school_bus_trip,group_school_transport,1,1,1,1
+access_school_bus_trip_line_staff,school.bus.trip.line.staff,model_school_bus_trip_line,group_school_bus_staff,1,1,0,0
+access_school_bus_trip_line_transport,school.bus.trip.line.transport,model_school_bus_trip_line,group_school_transport,1,1,1,1
+access_school_bus_route_transport,school.bus.route.transport,school_management_accounting.model_school_bus_route,group_school_transport,1,1,1,0
+access_school_bus_stop_transport,school.bus.stop.transport,school_management_accounting.model_school_bus_stop,group_school_transport,1,1,1,1
+access_school_bus_application_transport,school.bus.application.transport,school_management_accounting.model_school_bus_application,group_school_transport,1,1,1,0
+access_fleet_vehicle_transport,fleet.vehicle.transport,fleet.model_fleet_vehicle,group_school_transport,1,1,1,0

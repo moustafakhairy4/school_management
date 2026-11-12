@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="school_academic_term_company_rule" model="ir.rule">
+        <field name="name">Academic Term: multi-company</field>
+        <field name="model_id" ref="model_school_academic_term"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_enrollment_company_rule" model="ir.rule">
+        <field name="name">Enrollment: multi-company</field>
+        <field name="model_id" ref="model_school_enrollment"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_report_card_company_rule" model="ir.rule">
+        <field name="name">Report Card: multi-company</field>
+        <field name="model_id" ref="model_school_report_card"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_homework_company_rule" model="ir.rule">
+        <field name="name">Homework: multi-company</field>
+        <field name="model_id" ref="model_school_homework"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+    <record id="school_behavior_note_company_rule" model="ir.rule">
+        <field name="name">Behavior Note: multi-company</field>
+        <field name="model_id" ref="model_school_behavior_note"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+</odoo>

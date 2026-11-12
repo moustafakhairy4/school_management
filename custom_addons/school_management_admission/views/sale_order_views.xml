@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_school_admission" model="ir.ui.view">
+        <field name="name">sale.order.form.school.admission</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='other_information']/group" position="inside">
+                <group string="School" name="school_admission_info">
+                    <field name="school_admission_id" readonly="1"
+                             invisible="not school_admission_id"/>
+                    <field name="school_admission_student_id" readonly="1"
+                             invisible="not school_admission_student_id"/>
+                    <field name="school_fee_type" readonly="1"
+                             invisible="not school_fee_type"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

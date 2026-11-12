@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_school_doctor_user,school.doctor.user,model_school_doctor,school_management.group_school_user,1,0,0,0
+access_school_doctor_clinic,school.doctor.clinic,model_school_doctor,group_school_doctor,1,1,1,0
+access_school_doctor_manager,school.doctor.manager,model_school_doctor,school_management.group_school_manager,1,1,1,1
+access_school_doctor_visit_user,school.doctor.visit.user,model_school_doctor_visit,school_management.group_school_user,1,0,0,0
+access_school_doctor_visit_clinic,school.doctor.visit.clinic,model_school_doctor_visit,group_school_doctor,1,1,1,0
+access_school_doctor_visit_manager,school.doctor.visit.manager,model_school_doctor_visit,school_management.group_school_manager,1,1,1,1
+access_school_doctor_visit_line_user,school.doctor.visit.line.user,model_school_doctor_visit_line,school_management.group_school_user,1,0,0,0
+access_school_doctor_visit_line_clinic,school.doctor.visit.line.clinic,model_school_doctor_visit_line,group_school_doctor,1,1,1,1
+access_school_doctor_visit_line_manager,school.doctor.visit.line.manager,model_school_doctor_visit_line,school_management.group_school_manager,1,1,1,1
+access_school_medical_condition_clinic,school.medical.condition.clinic,model_school_medical_condition,group_school_doctor,1,1,1,1
+access_school_medical_condition_manager,school.medical.condition.manager,model_school_medical_condition,school_management.group_school_manager,1,1,1,1
+access_school_vaccination_clinic,school.vaccination.clinic,model_school_vaccination,group_school_doctor,1,1,1,1
+access_school_vaccination_manager,school.vaccination.manager,model_school_vaccination,school_management.group_school_manager,1,1,1,1

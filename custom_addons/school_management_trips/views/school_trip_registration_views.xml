@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_trip_registration_tree" model="ir.ui.view">
+        <field name="name">school.trip.registration.tree</field>
+        <field name="model">school.trip.registration</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="trip_id"/>
+                <field name="student_id"/>
+                <field name="parent_id"/>
+                <field name="state"/>
+                <field name="sale_order_id"/>
+                <field name="signed_on"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_trip_registration_form" model="ir.ui.view">
+        <field name="name">school.trip.registration.form</field>
+        <field name="model">school.trip.registration</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve / Sign"
+                            invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_send_payment_link" type="object" string="Send Payment Link"
+                            invisible="not sale_order_id"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state == 'cancelled'"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_order" type="object"
+                                class="oe_stat_button" icon="fa-credit-card"
+                                invisible="not sale_order_id">
+                            <span class="o_stat_text">Trip Order</span>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="trip_id"/>
+                            <field name="trip_class_ids" widget="many2many_tags" invisible="1"/>
+                            <field name="student_id"/>
+                            <field name="class_id"/>
+                            <field name="parent_id"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="is_free"/>
+                            <field name="fee_amount"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="consent_accepted"/>
+                            <field name="signed_on" readonly="1"/>
+                            <field name="sale_order_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_trip_registration" model="ir.actions.act_window">
+        <field name="name">Trip Registrations</field>
+        <field name="res_model">school.trip.registration</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

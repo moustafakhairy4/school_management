@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_library_book_tree" model="ir.ui.view">
+        <field name="name">school.library.book.tree</field>
+        <field name="model">school.library.book</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="author"/>
+                <field name="isbn"/>
+                <field name="category"/>
+                <field name="school_id"/>
+                <field name="copy_count"/>
+                <field name="available_count"/>
+                <field name="borrowed_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_library_book_form" model="ir.ui.view">
+        <field name="name">school.library.book.form</field>
+        <field name="model">school.library.book</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_copies" type="object"
+                                class="oe_stat_button" icon="fa-barcode">
+                            <field name="copy_count" widget="statinfo" string="Copies"/>
+                        </button>
+                        <button name="action_view_borrows" type="object"
+                                class="oe_stat_button" icon="fa-exchange">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="borrowed_count"/>
+                                </span>
+                                <span class="o_stat_text">Borrowed</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Book Title"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="author"/>
+                            <field name="isbn"/>
+                            <field name="publisher"/>
+                            <field name="published_year"/>
+                            <field name="category"/>
+                            <field name="language"/>
+                        </group>
+                        <group>
+                            <field name="school_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="available_count"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Copies" name="copies">
+                            <field name="copy_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="location"/>
+                                    <field name="state"/>
+                                    <field name="notes" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Synopsis / notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_library_book_search" model="ir.ui.view">
+        <field name="name">school.library.book.search</field>
+        <field name="model">school.library.book</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="author"/>
+                <field name="isbn"/>
+                <field name="category"/>
+                <field name="school_id"/>
+                <filter string="Available" name="available"
+                        domain="[('available_count', '>', 0)]"/>
+                <group>
+                    <filter string="School" name="group_school" context="{'group_by': 'school_id'}"/>
+                    <filter string="Category" name="group_category" context="{'group_by': 'category'}"/>
+                    <filter string="Author" name="group_author" context="{'group_by': 'author'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_library_book" model="ir.actions.act_window">
+        <field name="name">Books</field>
+        <field name="res_model">school.library.book</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_school_library_book_search"/>
+    </record>
+</odoo>

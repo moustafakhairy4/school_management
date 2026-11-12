@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_school_bus_daily_trips" model="ir.cron">
+        <field name="name">School: generate daily bus runs</field>
+        <field name="model_id" ref="model_school_bus_trip"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_generate_daily_trips()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

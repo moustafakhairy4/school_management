@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_report_card_generate_form" model="ir.ui.view">
+        <field name="name">school.report.card.generate.form</field>
+        <field name="model">school.report.card.generate</field>
+        <field name="arch" type="xml">
+            <form string="Generate Report Cards">
+                <group>
+                    <field name="term_id"/>
+                    <field name="academic_year_id" invisible="1"/>
+                    <field name="class_ids" widget="many2many_tags"/>
+                </group>
+                <p class="text-muted">
+                    Creates one draft report card per enrolled student and computes weighted
+                    subject grades from completed exams of the term. Existing draft cards are recomputed.
+                </p>
+                <footer>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_report_card_generate" model="ir.actions.act_window">
+        <field name="name">Generate Report Cards</field>
+        <field name="res_model">school.report.card.generate</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
