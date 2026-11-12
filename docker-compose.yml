@@ -51,7 +51,7 @@ services:
       # folder by default = enterprise-dependent modules are skipped.
       - ${ENTERPRISE_ADDONS_PATH:-./docker/no-enterprise}:/mnt/enterprise-addons:ro
       # Development: uncomment to use your local code without rebuilding.
-      # - ./custom_addons:/mnt/extra-addons/custom_addons
+      # - ./custom_addons:/opt/school/custom_addons
 
   # ---------------------------------------------------------------------------
   # Test run (only with the "test" profile):
@@ -94,7 +94,7 @@ services:
     volumes:
       - ${ENTERPRISE_ADDONS_PATH:-./docker/no-enterprise}:/mnt/enterprise-addons:ro
       # Test the code on disk, without rebuilding the image.
-      - ./custom_addons:/mnt/extra-addons/custom_addons:ro
+      - ./custom_addons:/opt/school/custom_addons:ro
 
 volumes:
   db-data:

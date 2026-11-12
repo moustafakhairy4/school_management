@@ -273,5 +273,6 @@ Notes:
 | `Unable to find Wkhtmltopdf` (local install) | Install wkhtmltopdf 0.12.6 with patched Qt. On Apple Silicon first run `softwareupdate --install-rosetta --agree-to-license`, then install the macOS `.pkg` from [wkhtmltopdf/packaging releases](https://github.com/wkhtmltopdf/packaging/releases/tag/0.12.6-2). The Docker image already includes it |
 | Server restarts / connection lost during AI import | The AI call took longer than `limit_time_real`; see [Admission AI](#admission-ai-ollama) |
 | Port 8069 already in use | Change `ODOO_PORT` in `.env` |
+| Docker still runs old module code after `--build` (e.g. `Invalid field ...` after an update) | Recreate the container without old anonymous volumes: `docker compose up -d --force-recreate -V odoo`. (Setups built before the modules moved to `/opt/school` kept the first build's code in a volume.) |
 | Report card shows no grades | Grades come from exams that are **Done/Sent** and linked to the card's **term**; then press **Compute** |
 | `Permission denied (publickey)` on `git push` | The SSH key is not on your GitHub account yet; see [Git workflow](#git-workflow) |

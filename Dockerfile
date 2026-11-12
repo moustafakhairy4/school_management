@@ -15,8 +15,11 @@ COPY requirements.txt /tmp/school-requirements.txt
 RUN pip3 install --no-cache-dir -r /tmp/school-requirements.txt \
     || pip3 install --no-cache-dir --break-system-packages -r /tmp/school-requirements.txt
 
-COPY --chown=odoo:odoo custom_addons /mnt/extra-addons/custom_addons
-COPY --chown=odoo:odoo odoo_apps /mnt/extra-addons/odoo_apps
+# Not /mnt/extra-addons: the base image declares that path a VOLUME, and Docker
+# keeps a volume's first contents when the container is recreated, so a rebuilt
+# image's code would never reach the running server.
+COPY --chown=odoo:odoo custom_addons /opt/school/custom_addons
+COPY --chown=odoo:odoo odoo_apps /opt/school/odoo_apps
 COPY docker/entrypoint.sh /usr/local/bin/school-entrypoint.sh
 RUN chmod +x /usr/local/bin/school-entrypoint.sh \
     && mkdir -p /mnt/enterprise-addons

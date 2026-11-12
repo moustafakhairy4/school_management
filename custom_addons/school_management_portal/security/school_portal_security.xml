@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- school.student _inherits res.partner, so Odoo also applies the
+         res.partner portal rule, which only shows contacts inside the parent's
+         own contact hierarchy. A second parent or a guardian then saw no
+         students. Portal rules are OR-ed: this one adds read access to the
+         contacts of the parent's own children only. -->
+    <record id="school_partner_portal_student_rule" model="ir.rule">
+        <field name="name">Parent portal: own students' contacts</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="domain_force">[('school_student_ids.parent_relation_ids.parent_id', 'child_of', user.partner_id.commercial_partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
     <record id="school_student_portal_rule" model="ir.rule">
         <field name="name">Parent portal: own students</field>
         <field name="model_id" ref="school_management.model_school_student"/>

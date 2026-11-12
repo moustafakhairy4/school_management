@@ -126,6 +126,12 @@ class TestSchoolPortalPages(HttpCase, SchoolManagementCase):
         return response.text
 
     def test_all_student_pages_open_for_parent(self):
+        # The child's contact is NOT under the parent's contact (like a second
+        # parent or a guardian); the parent must still see the student.
+        user = self.portal_user
+        self.assertFalse(self.student.partner_id.parent_id)
+        visible = self.env['school.student'].with_user(user).search([])
+        self.assertIn(self.student, visible)
         self.authenticate(self.portal_login, self.portal_password)
         sid = self.student.id
         self._get('/my/students')

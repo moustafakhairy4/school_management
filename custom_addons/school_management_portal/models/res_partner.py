@@ -2,7 +2,7 @@
 
 import logging
 
-from odoo import api, models
+from odoo import api, fields, models
 from odoo.tools.mail import email_normalize
 
 _logger = logging.getLogger(__name__)
@@ -10,6 +10,11 @@ _logger = logging.getLogger(__name__)
 
 class ResPartner(models.Model):
     _inherit = 'res.partner'
+
+    # Students whose contact is this partner. Used by the portal record rule
+    # school_partner_portal_student_rule (school.student _inherits res.partner,
+    # so a parent must also be allowed to read the child's contact).
+    school_student_ids = fields.One2many('school.student', 'partner_id', string='School Students')
 
     def _school_auto_portal_enabled(self):
         return self.env['ir.config_parameter'].sudo().get_param(

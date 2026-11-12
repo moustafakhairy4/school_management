@@ -17,11 +17,11 @@ set -euo pipefail
 : "${RUN_TESTS:=false}"
 
 CONF=/var/lib/odoo/odoo.conf
-CUSTOM=/mnt/extra-addons/custom_addons
+CUSTOM=/opt/school/custom_addons
 ENTERPRISE=/mnt/enterprise-addons
 
 # ---- addons path ---------------------------------------------------------
-ADDONS="$CUSTOM,/mnt/extra-addons/odoo_apps"
+ADDONS="$CUSTOM,/opt/school/odoo_apps"
 HAS_ENTERPRISE=false
 if [ -d "$ENTERPRISE/sale_subscription" ]; then
     ADDONS="$ENTERPRISE,$ADDONS"
