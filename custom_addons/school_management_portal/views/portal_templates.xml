@@ -155,7 +155,7 @@
                             <td><t t-out="row['exam'].name"/></td>
                             <td><t t-out="row['exam'].subject_id.name"/></td>
                             <td><t t-out="row['exam'].exam_date"/></td>
-                            <td><t t-out="row['exam'].teacher_id.name"/></td>
+                            <td><t t-out="teacher_names.get(row['exam'].teacher_id.id, '')"/></td>
                             <td><t t-out="row['exam'].state"/></td>
                             <td>
                                 <t t-if="row['result']">
@@ -219,7 +219,7 @@
                             Paid: <t t-out="fee.amount_paid"/> —
                             Residual: <t t-out="fee.amount_residual"/>
                             <t t-if="fee.payment_term_id">
-                                — Payment terms: <t t-out="fee.payment_term_id.display_name"/>
+                                — Payment terms: <t t-out="payment_term_names.get(fee.payment_term_id.id, '')"/>
                             </t>
                         </p>
                         <t t-if="fee.invoice_ids" t-call="portal.portal_table">
@@ -298,7 +298,7 @@
                         </h5>
                         <p>
                             <strong>Date:</strong> <t t-out="visit.visit_date"/><br/>
-                            <strong>Doctor:</strong> <t t-out="visit.doctor_id.name"/><br/>
+                            <strong>Doctor:</strong> <t t-out="doctor_names.get(visit.doctor_id.id, '')"/><br/>
                             <strong>Reason:</strong> <t t-out="visit.reason"/><br/>
                             <t t-if="not clinic_privacy and visit.diagnosis">
                                 <strong>Diagnosis:</strong> <t t-out="visit.diagnosis"/><br/>
@@ -535,7 +535,7 @@
                                 <td><t t-out="slot.hour_from"/></td>
                                 <td><t t-out="slot.hour_to"/></td>
                                 <td><t t-out="slot.subject_id.name"/></td>
-                                <td><t t-out="slot.teacher_id.name"/></td>
+                                <td><t t-out="teacher_names.get(slot.teacher_id.id, '')"/></td>
                                 <td><t t-out="slot.room or ''"/></td>
                             </tr>
                         </t>

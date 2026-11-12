@@ -47,6 +47,17 @@ class SchoolParentPortal(CustomerPortal):
             ('parent_relation_ids.parent_id', 'child_of', partner.commercial_partner_id.id),
         ])
 
+    @staticmethod
+    def _staff_names(staff):
+        """Map teacher/doctor ids to their names for portal templates.
+
+        school.teacher and school.doctor delegate `name` to hr.employee
+        (_inherits), and portal users may not read employees at all, so
+        `record.teacher_id.name` raises AccessError in a portal page. Only the
+        name is read with sudo; nothing else of the employee is exposed.
+        """
+        return {member.id: member.name for member in staff.sudo()}
+
     def _get_accessible_student(self, student_id):
         student = request.env['school.student'].browse(student_id).exists()
         if not student or student not in self._get_parent_students():
@@ -107,6 +118,7 @@ class SchoolParentPortal(CustomerPortal):
         values.update({
             'student': student,
             'exam_rows': exam_rows,
+            'teacher_names': self._staff_names(exams.teacher_id),
             'page_name': 'school_exams',
         })
         return request.render('school_management_portal.portal_my_student_exams', values)
@@ -142,6 +154,10 @@ class SchoolParentPortal(CustomerPortal):
         values.update({
             'student': student,
             'fees': fees,
+            # Portal users cannot read account.payment.term; show its name only.
+            'payment_term_names': {
+                term.id: term.display_name for term in fees.payment_term_id.sudo()
+            },
             'page_name': 'school_fees',
         })
         return request.render('school_management_portal.portal_my_student_fees', values)
@@ -181,6 +197,7 @@ class SchoolParentPortal(CustomerPortal):
         values.update({
             'student': student,
             'clinic_visits': visits,
+            'doctor_names': self._staff_names(visits.doctor_id),
             'clinic_privacy': clinic_privacy,
             'page_name': 'school_clinic',
         })
@@ -201,6 +218,7 @@ class SchoolParentPortal(CustomerPortal):
         values.update({
             'student': student,
             'timetables': timetables,
+            'teacher_names': self._staff_names(timetables.line_ids.teacher_id),
             'page_name': 'school_timetable',
         })
         return request.render('school_management_portal.portal_my_student_timetable', values)
